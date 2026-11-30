@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ApplyPilot - Private Tool</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-4">
+<div class="max-w-3xl mx-auto">
+  <h1 class="text-2xl font-bold">ApplyPilot 🚀</h1>
+  <p class="text-gray-600 mb-4">Private Tool - Study Abroad + Grants + Investors</p>
+
+  <!-- TABS -->
+  <div class="flex gap-2 mb-4">
+    <button onclick="showTab('clients')" class="bg-black text-white px-4 py-2 rounded">Clients</button>
+    <button onclick="showTab('opps')" class="bg-white px-4 py-2 rounded border">Opportunities</button>
+    <button onclick="showTab('drafter')" class="bg-white px-4 py-2 rounded border">AI Drafter</button>
+  </div>
+
+  <!-- CLIENTS -->
+  <div id="tab-clients" class="bg-white p-4 rounded shadow">
+    <h2 class="font-bold mb-2">Add Client</h2>
+    <input id="clientName" placeholder="Client Name - e.g. Ada - Study Abroad" class="w-full border p-2 rounded mb-2">
+    <select id="clientType" class="w-full border p-2 rounded mb-2">
+      <option>Study Abroad Student</option>
+      <option>Founder - Grant / Investor</option>
+    </select>
+    <input id="clientGoal" placeholder="Goal - e.g. MSc Public Health UK, Budget £15k" class="w-full border p-2 rounded mb-2">
+    <textarea id="clientProfile" placeholder="Profile: Grades, IELTS, CV summary, Startup details..." class="w-full border p-2 rounded mb-2 h-24"></textarea>
+    <button onclick="addClient()" class="bg-green-600 text-white px-4 py-2 rounded w-full">Save Client</button>
+    <div id="clientList" class="mt-4 space-y-2"></div>
+  </div>
+
+  <!-- OPPORTUNITIES -->
+  <div id="tab-opps" class="bg-white p-4 rounded shadow hidden">
+    <h2 class="font-bold mb-2">Add Opportunity</h2>
+    <input id="oppName" placeholder="Name - e.g. University of Leeds / i3 Fund" class="w-full border p-2 rounded mb-2">
+    <select id="oppType" class="w-full border p-2 rounded mb-2">
+      <option>School</option>
+      <option>Grant</option>
+      <option>Investor</option>
+      <option>Scholarship</option>
+    </select>
+    <input id="oppDeadline" type="date" class="w-full border p-2 rounded mb-2">
+    <input id="oppLink" placeholder="Link" class="w-full border p-2 rounded mb-2">
+    <input id="oppFor" placeholder="For who? - Client name" class="w-full border p-2 rounded mb-2">
+    <select id="oppStatus" class="w-full border p-2 rounded mb-2">
+      <option>Not Started</option>
+      <option>Drafting</option>
+      <option>Waiting for Client</option>
+      <option>Submitted</option>
+    </select>
+    <button onclick="addOpp()" class="bg-blue-600 text-white px-4 py-2 rounded w-full">Save Opportunity</button>
+    <div id="oppList" class="mt-4 space-y-2"></div>
+  </div>
+
+  <!-- DRAFTER -->
+  <div id="tab-drafter" class="bg-white p-4 rounded shadow hidden">
+    <h2 class="font-bold mb-2">AI Drafter</h2>
+    <p class="text-sm text-gray-600 mb-2">Fill this, click Generate, copy the prompt into ChatGPT / Meta AI.</p>
+    <select id="draftType" class="w-full border p-2 rounded mb-2">
+      <option>Personal Statement / SOP</option>
+      <option>Grant Proposal Answer</option>
+      <option>Investor Pitch Email</option>
+      <option>CV Tailoring</option>
+      <option>Motivation Letter</option>
+    </select>
+    <input id="draftTarget" placeholder="Target - e.g. Chevening Scholarship / Leeds MSc" class="w-full border p-2 rounded mb-2">
+    <textarea id="draftProfile" placeholder="Paste client profile here..." class="w-full border p-2 rounded mb-2 h-24"></textarea>
+    <button onclick="generatePrompt()" class="bg-purple-600 text-white px-4 py-2 rounded w-full">Generate AI Prompt</button>
+    <textarea id="promptOutput" class="w-full border p-2 rounded mt-3 h-48" readonly></textarea>
+    <button onclick="copyPrompt()" class="bg-black text-white px-4 py-2 rounded w-full mt-2">Copy Prompt</button>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
