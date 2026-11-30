@@ -118,9 +118,12 @@ function showTab(tab){
   var a=document.getElementById('btn-'+tab);if(a){a.style.setProperty('background','#2B1E3B','important');a.style.setProperty('color','white','important');}
 }
   function toggleClientType(){
-  var isFounder = document.getElementById('clientType').value.includes('Founder');
-  document.getElementById('studyFields').style.display = isFounder ? 'none' : 'block';
-  document.getElementById('founderFields').style.display = isFounder ? 'block' : 'none';
+  var val = document.getElementById('clientType').value;
+  document.getElementById('studyFields').style.display = 'none';
+  document.getElementById('founderFields').style.display = 'none';
+  if(val.includes('Founder')) document.getElementById('founderFields').style.display = 'block';
+  else if(val.includes('Study')) document.getElementById('studyFields').style.display = 'block';
+  // if val is empty (Select...), both stay hidden
 }
 </script>
 </body>
