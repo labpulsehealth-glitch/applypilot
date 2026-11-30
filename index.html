@@ -42,12 +42,13 @@
   <h2 class="text-xl mb-3">Add New Client</h2>
   <input id="clientName" placeholder="Full Name - e.g. Client Name" class="field">
   <select id="clientType" class="field" onchange="toggleClientType()">
-    <option>Study Abroad Student</option>
-    <option>Founder - Grant / Investor</option>
-  </select>
+  <option value="" selected disabled>Select...</option>
+  <option>Study Abroad Student</option>
+  <option>Founder - Grant / Investor</option>
+</select>
 
   <!-- SHOWS ONLY IF STUDY ABROAD -->
-  <div id="studyFields">
+  <div id="studyFields" style="display:none">
     <input id="clientCountry" placeholder="🌍 Country To Go - e.g. UK / Canada" class="field">
     <input id="clientGrade" placeholder="🎓 Degree - e.g. PhD / Masters / BSc" class="field">
     <input id="clientCourse" placeholder="📚 Course of Study - e.g. Public Health" class="field">
