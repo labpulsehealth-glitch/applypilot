@@ -3,74 +3,129 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ApplyPilot - Private Tool</title>
+<title>ApplyPilot - Private</title>
 <script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  body{font-family:'Inter',sans-serif;background:#FFF6EC}
+  h1,h2,.serif{font-family:'Fraunces',serif}
+  .card{border-radius:20px}
+  .no-scrollbar::-webkit-scrollbar{display:none}
+</style>
 </head>
-<body class="bg-gray-100 p-4">
-<div class="max-w-3xl mx-auto">
-  <h1 class="text-2xl font-bold">ApplyPilot 🚀</h1>
-  <p class="text-gray-600 mb-4">Private Tool - Study Abroad + Grants + Investors</p>
+<body>
+
+<!-- PIN LOCK -->
+<div id="lockScreen" class="fixed inset-0 z-50 flex items-center justify-center p-6" style="background:#2B1E3B">
+  <div class="bg-[#FFF6EC] p-6 rounded-[24px] w-full max-w-sm text-center">
+    <h1 class="text-3xl mb-1">ApplyPilot ✨</h1>
+    <p class="text-sm text-gray-600 mb-4">Private Tool • Enter PIN to open</p>
+    <input id="pinInput" type="password" placeholder="PIN is 1234" class="w-full border-2 border-[#2B1E3B] p-3 rounded-xl text-center text-xl mb-3">
+    <button onclick="unlock()" class="w-full py-3 rounded-xl font-bold text-white" style="background:#E76F51">Unlock</button>
+    <p class="text-xs mt-2 text-gray-500">Change PIN in app.js later</p>
+  </div>
+</div>
+
+<div class="max-w-3xl mx-auto p-4 pb-20">
+  <!-- HEADER -->
+  <div class="flex justify-between items-center mb-4">
+    <div>
+      <h1 class="text-3xl leading-none" style="color:#2B1E3B">ApplyPilot</h1>
+      <p class="text-sm" style="color:#8A9A5B">Applications • Grants • Schools • Investors</p>
+    </div>
+    <div class="w-11 h-11 rounded-full flex items-center justify-center text-white font-bold" style="background:#E76F51">F</div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="grid grid-cols-3 gap-3 mb-4">
+    <div class="card p-3 text-white" style="background:#2B1E3B">
+      <p class="text-xs opacity-70">Clients</p>
+      <p id="statClients" class="text-2xl font-bold">0</p>
+    </div>
+    <div class="card p-3" style="background:#E9C46A">
+      <p class="text-xs opacity-70">Opportunities</p>
+      <p id="statOpps" class="text-2xl font-bold">0</p>
+    </div>
+    <div class="card p-3 text-white" style="background:#E76F51">
+      <p class="text-xs opacity-70">Due This Week</p>
+      <p id="statDue" class="text-2xl font-bold">0</p>
+    </div>
+  </div>
 
   <!-- TABS -->
-  <div class="flex gap-2 mb-4">
-    <button onclick="showTab('clients')" class="bg-black text-white px-4 py-2 rounded">Clients</button>
-    <button onclick="showTab('opps')" class="bg-white px-4 py-2 rounded border">Opportunities</button>
-    <button onclick="showTab('drafter')" class="bg-white px-4 py-2 rounded border">AI Drafter</button>
+  <div class="flex gap-2 mb-4 overflow-x-auto no-scrollbar">
+    <button onclick="showTab('clients')" id="btn-clients" class="px-5 py-2.5 rounded-full font-bold text-white whitespace-nowrap" style="background:#2B1E3B">Clients</button>
+    <button onclick="showTab('opps')" id="btn-opps" class="px-5 py-2.5 rounded-full font-bold bg-white border whitespace-nowrap">Opportunities</button>
+    <button onclick="showTab('suggest')" id="btn-suggest" class="px-5 py-2.5 rounded-full font-bold bg-white border whitespace-nowrap">✨ Suggest</button>
+    <button onclick="showTab('drafter')" id="btn-drafter" class="px-5 py-2.5 rounded-full font-bold bg-white border whitespace-nowrap">AI Drafter</button>
   </div>
 
   <!-- CLIENTS -->
-  <div id="tab-clients" class="bg-white p-4 rounded shadow">
-    <h2 class="font-bold mb-2">Add Client</h2>
-    <input id="clientName" placeholder="Client Name - e.g. Ada - Study Abroad" class="w-full border p-2 rounded mb-2">
-    <select id="clientType" class="w-full border p-2 rounded mb-2">
-      <option>Study Abroad Student</option>
-      <option>Founder - Grant / Investor</option>
-    </select>
-    <input id="clientGoal" placeholder="Goal - e.g. MSc Public Health UK, Budget £15k" class="w-full border p-2 rounded mb-2">
-    <textarea id="clientProfile" placeholder="Profile: Grades, IELTS, CV summary, Startup details..." class="w-full border p-2 rounded mb-2 h-24"></textarea>
-    <button onclick="addClient()" class="bg-green-600 text-white px-4 py-2 rounded w-full">Save Client</button>
-    <div id="clientList" class="mt-4 space-y-2"></div>
+  <div id="tab-clients">
+    <div class="card bg-white p-5 shadow-sm border border-[#F4A9B8]/40">
+      <h2 class="text-xl mb-3">Add New Client</h2>
+      <input id="clientName" placeholder="Name - e.g. Ada - Study Abroad" class="w-full bg-[#FFF6EC] border p-3 rounded-xl mb-2">
+      <select id="clientType" class="w-full bg-[#FFF6EC] border p-3 rounded-xl mb-2">
+        <option>Study Abroad Student</option>
+        <option>Founder - Grant / Investor</option>
+      </select>
+      <input id="clientGoal" placeholder="Goal - e.g. MSc Public Health UK, Budget £15k" class="w-full bg-[#FFF6EC] border p-3 rounded-xl mb-2">
+      <textarea id="clientProfile" placeholder="Profile: Grades, IELTS, CV summary, Startup details..." class="w-full bg-[#FFF6EC] border p-3 rounded-xl mb-2 h-24"></textarea>
+      <button onclick="addClient()" class="w-full py-3 rounded-xl font-bold text-white" style="background:#E76F51">+ Save Client</button>
+    </div>
+    <div id="clientList" class="mt-4 space-y-3"></div>
   </div>
 
-  <!-- OPPORTUNITIES -->
-  <div id="tab-opps" class="bg-white p-4 rounded shadow hidden">
-    <h2 class="font-bold mb-2">Add Opportunity</h2>
-    <input id="oppName" placeholder="Name - e.g. University of Leeds / i3 Fund" class="w-full border p-2 rounded mb-2">
-    <select id="oppType" class="w-full border p-2 rounded mb-2">
-      <option>School</option>
-      <option>Grant</option>
-      <option>Investor</option>
-      <option>Scholarship</option>
-    </select>
-    <input id="oppDeadline" type="date" class="w-full border p-2 rounded mb-2">
-    <input id="oppLink" placeholder="Link" class="w-full border p-2 rounded mb-2">
-    <input id="oppFor" placeholder="For who? - Client name" class="w-full border p-2 rounded mb-2">
-    <select id="oppStatus" class="w-full border p-2 rounded mb-2">
-      <option>Not Started</option>
-      <option>Drafting</option>
-      <option>Waiting for Client</option>
-      <option>Submitted</option>
-    </select>
-    <button onclick="addOpp()" class="bg-blue-600 text-white px-4 py-2 rounded w-full">Save Opportunity</button>
-    <div id="oppList" class="mt-4 space-y-2"></div>
+  <!-- OPPS -->
+  <div id="tab-opps" class="hidden">
+    <div class="card bg-white p-5 shadow-sm">
+      <h2 class="text-xl mb-3">Add Opportunity</h2>
+      <input id="oppName" placeholder="e.g. University of Leeds / i3 Fund" class="w-full bg-[#FFF6EC] border p-3 rounded-xl mb-2">
+      <div class="flex gap-2">
+        <select id="oppType" class="flex-1 bg-[#FFF6EC] border p-3 rounded-xl mb-2">
+          <option>School</option><option>Grant</option><option>Investor</option><option>Scholarship</option>
+        </select>
+        <select id="oppStatus" class="flex-1 bg-[#FFF6EC] border p-3 rounded-xl mb-2">
+          <option>Not Started</option><option>Drafting</option><option>Waiting for Client</option><option>Submitted</option>
+        </select>
+      </div>
+      <input id="oppDeadline" type="date" class="w-full bg-[#FFF6EC] border p-3 rounded-xl mb-2">
+      <input id="oppLink" placeholder="Link" class="w-full bg-[#FFF6EC] border p-3 rounded-xl mb-2">
+      <input id="oppFor" placeholder="For who? - Client name" class="w-full bg-[#FFF6EC] border p-3 rounded-xl mb-2">
+      <label class="text-sm font-bold">Fit Score: <span id="fitLabel">80%</span></label>
+      <input id="oppFit" type="range" min="0" max="100" value="80" oninput="document.getElementById('fitLabel').innerText=this.value+'%'" class="w-full mb-3">
+      <button onclick="addOpp()" class="w-full py-3 rounded-xl font-bold text-white" style="background:#2B1E3B">+ Save Opportunity</button>
+    </div>
+    <div id="oppList" class="mt-4 space-y-3"></div>
+  </div>
+
+  <!-- SUGGEST -->
+  <div id="tab-suggest" class="hidden">
+    <div class="card p-5 text-white" style="background:#2B1E3B">
+      <h2 class="text-xl mb-2">✨ Opportunity Checker</h2>
+      <p class="text-sm opacity-80 mb-3">Paste any school / grant / investor link you found. AI will give you the 5 questions to check before you add it.</p>
+      <input id="suggestLink" placeholder="Paste link here..." class="w-full p-3 rounded-xl text-black mb-2">
+      <input id="suggestClient" placeholder="For which client?" class="w-full p-3 rounded-xl text-black mb-3">
+      <button onclick="generateChecklist()" class="w-full py-3 rounded-xl font-bold" style="background:#E9C46A;color:#2B1E3B">Generate Checklist</button>
+      <textarea id="checklistOutput" class="w-full p-3 rounded-xl text-black mt-3 h-56" readonly></textarea>
+      <button onclick="copyChecklist()" class="w-full py-2 rounded-xl font-bold bg-white text-black mt-2">Copy Checklist</button>
+    </div>
   </div>
 
   <!-- DRAFTER -->
-  <div id="tab-drafter" class="bg-white p-4 rounded shadow hidden">
-    <h2 class="font-bold mb-2">AI Drafter</h2>
-    <p class="text-sm text-gray-600 mb-2">Fill this, click Generate, copy the prompt into ChatGPT / Meta AI.</p>
-    <select id="draftType" class="w-full border p-2 rounded mb-2">
-      <option>Personal Statement / SOP</option>
-      <option>Grant Proposal Answer</option>
-      <option>Investor Pitch Email</option>
-      <option>CV Tailoring</option>
-      <option>Motivation Letter</option>
-    </select>
-    <input id="draftTarget" placeholder="Target - e.g. Chevening Scholarship / Leeds MSc" class="w-full border p-2 rounded mb-2">
-    <textarea id="draftProfile" placeholder="Paste client profile here..." class="w-full border p-2 rounded mb-2 h-24"></textarea>
-    <button onclick="generatePrompt()" class="bg-purple-600 text-white px-4 py-2 rounded w-full">Generate AI Prompt</button>
-    <textarea id="promptOutput" class="w-full border p-2 rounded mt-3 h-48" readonly></textarea>
-    <button onclick="copyPrompt()" class="bg-black text-white px-4 py-2 rounded w-full mt-2">Copy Prompt</button>
+  <div id="tab-drafter" class="hidden">
+    <div class="card bg-white p-5 shadow-sm">
+      <h2 class="text-xl mb-1">AI Drafter</h2>
+      <p class="text-sm text-gray-500 mb-3">Generate prompt → Paste into ChatGPT / Meta AI</p>
+      <select id="draftType" class="w-full bg-[#FFF6EC] border p-3 rounded-xl mb-2">
+        <option>Personal Statement / SOP</option><option>Grant Proposal Answer</option><option>Investor Pitch Email</option><option>CV Tailoring</option><option>Motivation Letter</option>
+      </select>
+      <input id="draftTarget" placeholder="Target - e.g. Chevening / Leeds MSc" class="w-full bg-[#FFF6EC] border p-3 rounded-xl mb-2">
+      <textarea id="draftProfile" placeholder="Paste client profile here..." class="w-full bg-[#FFF6EC] border p-3 rounded-xl mb-2 h-24"></textarea>
+      <button onclick="generatePrompt()" class="w-full py-3 rounded-xl font-bold text-white" style="background:#8A9A5B">Generate Prompt ✨</button>
+      <textarea id="promptOutput" class="w-full bg-[#FFF6EC] border p-3 rounded-xl mt-3 h-48" readonly></textarea>
+      <button onclick="copyPrompt()" class="w-full py-3 rounded-xl font-bold text-white mt-2" style="background:#2B1E3B">Copy Prompt</button>
+    </div>
   </div>
 </div>
 <script src="app.js"></script>
