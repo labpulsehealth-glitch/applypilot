@@ -6,10 +6,18 @@ function unlock(){
 function showTab(tab){
   ['clients','opps','suggest','drafter'].forEach(t=>{
     document.getElementById('tab-'+t).classList.add('hidden');
-    document.getElementById('btn-'+t).classList.remove('active');
+    let b = document.getElementById('btn-'+t);
+    b.classList.remove('active');
+    b.style.background = 'white';
+    b.style.color = '#2B1E3B';
+    b.style.border = '1px solid #ddd';
   });
   document.getElementById('tab-'+tab).classList.remove('hidden');
-  document.getElementById('btn-'+tab).classList.add('active');
+  let activeBtn = document.getElementById('btn-'+tab);
+  activeBtn.classList.add('active');
+  activeBtn.style.background = '#2B1E3B';
+  activeBtn.style.color = 'white';
+  activeBtn.style.border = '1px solid #2B1E3B';
 }
 let clients = JSON.parse(localStorage.getItem('ap_clients')||'[]');
 let opps = JSON.parse(localStorage.getItem('ap_opps')||'[]');
