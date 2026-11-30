@@ -39,19 +39,32 @@
 
   <div id="tab-clients">
     <div class="card bg-white p-5 shadow-sm">
-      <h2 class="text-xl mb-3">Add New Client - Separate Boxes</h2>
-      <input id="clientName" placeholder="Full Name - e.g. Your Son" class="field">
-      <select id="clientType" class="field"><option>Study Abroad Student</option><option>Founder - Grant / Investor</option></select>
-      <input id="clientCountry" placeholder="🌍 Country To Go - e.g. UK / Canada / USA" class="field">
-      <input id="clientCourse" placeholder="📚 Course of Study - e.g. Public Health / Data Science" class="field">
-<input id="clientGrade" placeholder="🎓 Degree - e.g. PhD / Masters / BSc" class="field">
-      <input id="clientBudget" placeholder="💰 Budget / Funding Need - e.g. Fully Funded / $5,000 / Self-Funded" class="field">
-      <textarea id="clientProfile" placeholder="Other Notes: CV summary, work experience..." class="field h-20"></textarea>
-      <button onclick="addClient()" class="w-full py-3 rounded-xl font-bold text-white" style="background:#E76F51">+ Save Client</button>
-    </div>
-    <div id="clientList" class="mt-4 space-y-4"></div>
+  <h2 class="text-xl mb-3">Add New Client</h2>
+  <input id="clientName" placeholder="Full Name - e.g. Client Name" class="field">
+  <select id="clientType" class="field" onchange="toggleClientType()">
+    <option>Study Abroad Student</option>
+    <option>Founder - Grant / Investor</option>
+  </select>
+
+  <!-- SHOWS ONLY IF STUDY ABROAD -->
+  <div id="studyFields">
+    <input id="clientCountry" placeholder="🌍 Country To Go - e.g. UK / Canada" class="field">
+    <input id="clientGrade" placeholder="🎓 Degree - e.g. PhD / Masters / BSc" class="field">
+    <input id="clientCourse" placeholder="📚 Course of Study - e.g. Public Health" class="field">
+    <input id="clientBudget" placeholder="💰 Budget / Funding - e.g. Fully Funded" class="field">
   </div>
 
+  <!-- SHOWS ONLY IF FOUNDER -->
+  <div id="founderFields" style="display:none">
+    <input id="fCountry" placeholder="🌍 Country / Market - e.g. Nigeria" class="field">
+    <input id="fCourse" placeholder="🚀 Startup Name - e.g. Startup 1" class="field">
+    <input id="fGrade" placeholder="📊 Stage - Idea / MVP / Revenue" class="field">
+    <input id="fBudget" placeholder="💰 Funding Need - e.g. $10,000 Grant" class="field">
+  </div>
+
+  <textarea id="clientProfile" placeholder="Other Notes: CV summary, work experience..." class="field h-20"></textarea>
+  <button onclick="addClient()" class="w-full py-3 rounded-xl font-bold text-white" style="background:#E76F51">+ Save Client</button>
+</div>
   <div id="tab-opps" class="hidden">
     <div class="card bg-white p-5 shadow-sm">
       <h2 class="text-xl mb-3">Add Opportunity</h2>
