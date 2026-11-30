@@ -3,95 +3,66 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ApplyPilot - Private</title>
+<title>ApplyPilot V3 - Private</title>
+<link rel="stylesheet" href="style.css">
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-  body{font-family:'Inter',sans-serif;background:#FFF6EC}
-  h1,h2,.serif{font-family:'Fraunces',serif}
-  .card{border-radius:20px}
-  .no-scrollbar::-webkit-scrollbar{display:none}
-</style>
 </head>
 <body>
-
-<!-- PIN LOCK -->
 <div id="lockScreen" class="fixed inset-0 z-50 flex items-center justify-center p-6" style="background:#2B1E3B">
   <div class="bg-[#FFF6EC] p-6 rounded-[24px] w-full max-w-sm text-center">
-    <h1 class="text-3xl mb-1">ApplyPilot ✨</h1>
-    <p class="text-sm text-gray-600 mb-4">Private Tool • Enter PIN to open</p>
-    <input id="pinInput" type="password" placeholder="PIN is 1234" class="w-full border-2 border-[#2B1E3B] p-3 rounded-xl text-center text-xl mb-3">
+    <h1 class="text-3xl mb-1">ApplyPilot ✨ V3</h1>
+    <p class="text-sm text-gray-600 mb-4">Private Tool • PIN is 1234</p>
+    <input id="pinInput" type="password" placeholder="Enter PIN" class="w-full border-2 p-3 rounded-xl text-center text-xl mb-3" style="border-color:#2B1E3B">
     <button onclick="unlock()" class="w-full py-3 rounded-xl font-bold text-white" style="background:#E76F51">Unlock</button>
-    <p class="text-xs mt-2 text-gray-500">Change PIN in app.js later</p>
   </div>
 </div>
 
 <div class="max-w-3xl mx-auto p-4 pb-20">
-  <!-- HEADER -->
   <div class="flex justify-between items-center mb-4">
-    <div>
-      <h1 class="text-3xl leading-none" style="color:#2B1E3B">ApplyPilot</h1>
-      <p class="text-sm" style="color:#8A9A5B">Applications • Grants • Schools • Investors</p>
-    </div>
+    <div><h1 class="text-3xl leading-none" style="color:#2B1E3B">ApplyPilot</h1><p class="text-sm" style="color:#8A9A5B">Applications • Grants • Schools • Investors • V3</p></div>
     <div class="w-11 h-11 rounded-full flex items-center justify-center text-white font-bold" style="background:#E76F51">F</div>
   </div>
 
-  <!-- DASHBOARD -->
   <div class="grid grid-cols-3 gap-3 mb-4">
-    <div class="card p-3 text-white" style="background:#2B1E3B">
-      <p class="text-xs opacity-70">Clients</p>
-      <p id="statClients" class="text-2xl font-bold">0</p>
-    </div>
-    <div class="card p-3" style="background:#E9C46A">
-      <p class="text-xs opacity-70">Opportunities</p>
-      <p id="statOpps" class="text-2xl font-bold">0</p>
-    </div>
-    <div class="card p-3 text-white" style="background:#E76F51">
-      <p class="text-xs opacity-70">Due This Week</p>
-      <p id="statDue" class="text-2xl font-bold">0</p>
-    </div>
+    <div class="card p-3 text-white" style="background:#2B1E3B"><p class="text-xs opacity-70">Clients</p><p id="statClients" class="text-2xl font-bold">0</p></div>
+    <div class="card p-3" style="background:#E9C46A"><p class="text-xs opacity-70">Opportunities</p><p id="statOpps" class="text-2xl font-bold">0</p></div>
+    <div class="card p-3 text-white" style="background:#E76F51"><p class="text-xs opacity-70">Due This Week</p><p id="statDue" class="text-2xl font-bold">0</p></div>
   </div>
 
-  <!-- TABS -->
   <div class="flex gap-2 mb-4 overflow-x-auto no-scrollbar">
-    <button onclick="showTab('clients')" id="btn-clients" class="px-5 py-2.5 rounded-full font-bold text-white whitespace-nowrap" style="background:#2B1E3B">Clients</button>
-    <button onclick="showTab('opps')" id="btn-opps" class="px-5 py-2.5 rounded-full font-bold bg-white border whitespace-nowrap">Opportunities</button>
-    <button onclick="showTab('suggest')" id="btn-suggest" class="px-5 py-2.5 rounded-full font-bold bg-white border whitespace-nowrap">✨ Suggest</button>
-    <button onclick="showTab('drafter')" id="btn-drafter" class="px-5 py-2.5 rounded-full font-bold bg-white border whitespace-nowrap">AI Drafter</button>
+    <button onclick="showTab('clients')" id="btn-clients" class="tab-btn active">Clients</button>
+    <button onclick="showTab('opps')" id="btn-opps" class="tab-btn">Opportunities</button>
+    <button onclick="showTab('drafter')" id="btn-drafter" class="tab-btn">✨ AI Inside</button>
+    <button onclick="showTab('backup')" id="btn-backup" class="tab-btn">Backup</button>
   </div>
 
-  <!-- CLIENTS -->
   <div id="tab-clients">
-    <div class="card bg-white p-5 shadow-sm border border-[#F4A9B8]/40">
-      <h2 class="text-xl mb-3">Add New Client</h2>
-      <input id="clientName" placeholder="Name - e.g. Ada - Study Abroad" class="w-full bg-[#FFF6EC] border p-3 rounded-xl mb-2">
-      <select id="clientType" class="w-full bg-[#FFF6EC] border p-3 rounded-xl mb-2">
-        <option>Study Abroad Student</option>
-        <option>Founder - Grant / Investor</option>
-      </select>
-      <input id="clientGoal" placeholder="Goal - e.g. MSc Public Health UK, Budget £15k" class="w-full bg-[#FFF6EC] border p-3 rounded-xl mb-2">
-      <textarea id="clientProfile" placeholder="Profile: Grades, IELTS, CV summary, Startup details..." class="w-full bg-[#FFF6EC] border p-3 rounded-xl mb-2 h-24"></textarea>
+    <div class="card bg-white p-5 shadow-sm">
+      <h2 class="text-xl mb-3">Add New Client - Separate Boxes</h2>
+      <input id="clientName" placeholder="Full Name - e.g. Your Son" class="field">
+      <select id="clientType" class="field"><option>Study Abroad Student</option><option>Founder - Grant / Investor</option></select>
+      <input id="clientCountry" placeholder="🌍 Country To Go - e.g. UK / Canada / USA" class="field">
+      <input id="clientCourse" placeholder="📚 Course of Study - e.g. Public Health / Data Science" class="field">
+<input id="clientGrade" placeholder="🎓 Degree - e.g. PhD / Masters / BSc" class="field">
+      <input id="clientBudget" placeholder="💰 Budget / Funding Need - e.g. Fully Funded / $5,000 / Self-Funded" class="field">
+      <textarea id="clientProfile" placeholder="Other Notes: CV summary, work experience..." class="field h-20"></textarea>
       <button onclick="addClient()" class="w-full py-3 rounded-xl font-bold text-white" style="background:#E76F51">+ Save Client</button>
     </div>
-    <div id="clientList" class="mt-4 space-y-3"></div>
+    <div id="clientList" class="mt-4 space-y-4"></div>
   </div>
 
-  <!-- OPPS -->
   <div id="tab-opps" class="hidden">
     <div class="card bg-white p-5 shadow-sm">
       <h2 class="text-xl mb-3">Add Opportunity</h2>
-      <input id="oppName" placeholder="e.g. University of Leeds / i3 Fund" class="w-full bg-[#FFF6EC] border p-3 rounded-xl mb-2">
+      <input id="oppName" placeholder="e.g. University of Leeds / i3 Fund" class="field">
+      <select id="oppFor" class="field"><option value="">For which client? - Add client first</option></select>
       <div class="flex gap-2">
-        <select id="oppType" class="flex-1 bg-[#FFF6EC] border p-3 rounded-xl mb-2">
-          <option>School</option><option>Grant</option><option>Investor</option><option>Scholarship</option>
-        </select>
-        <select id="oppStatus" class="flex-1 bg-[#FFF6EC] border p-3 rounded-xl mb-2">
-          <option>Not Started</option><option>Drafting</option><option>Waiting for Client</option><option>Submitted</option>
-        </select>
+        <select id="oppType" class="field flex-1"><option>School</option><option>Grant</option><option>Investor</option><option>Scholarship</option></select>
+        <select id="oppStatus" class="field flex-1"><option>Not Started</option><option>Drafting</option><option>Waiting for Client</option><option>Submitted</option></select>
       </div>
-      <input id="oppDeadline" type="date" class="w-full bg-[#FFF6EC] border p-3 rounded-xl mb-2">
-      <input id="oppLink" placeholder="Link" class="w-full bg-[#FFF6EC] border p-3 rounded-xl mb-2">
-      <input id="oppFor" placeholder="For who? - Client name" class="w-full bg-[#FFF6EC] border p-3 rounded-xl mb-2">
+      <input id="oppDeadline" type="date" class="field">
+      <input id="oppLink" placeholder="Link" class="field">
       <label class="text-sm font-bold">Fit Score: <span id="fitLabel">80%</span></label>
       <input id="oppFit" type="range" min="0" max="100" value="80" oninput="document.getElementById('fitLabel').innerText=this.value+'%'" class="w-full mb-3">
       <button onclick="addOpp()" class="w-full py-3 rounded-xl font-bold text-white" style="background:#2B1E3B">+ Save Opportunity</button>
@@ -99,57 +70,38 @@
     <div id="oppList" class="mt-4 space-y-3"></div>
   </div>
 
-  <!-- SUGGEST -->
-  <div id="tab-suggest" class="hidden">
+  <div id="tab-drafter" class="hidden">
     <div class="card p-5 text-white" style="background:#2B1E3B">
-      <h2 class="text-xl mb-2">✨ Opportunity Checker</h2>
-      <p class="text-sm opacity-80 mb-3">Paste any school / grant / investor link you found. AI will give you the 5 questions to check before you add it.</p>
-      <input id="suggestLink" placeholder="Paste link here..." class="w-full p-3 rounded-xl text-black mb-2">
-      <input id="suggestClient" placeholder="For which client?" class="w-full p-3 rounded-xl text-black mb-3">
-      <button onclick="generateChecklist()" class="w-full py-3 rounded-xl font-bold" style="background:#E9C46A;color:#2B1E3B">Generate Checklist</button>
-      <textarea id="checklistOutput" class="w-full p-3 rounded-xl text-black mt-3 h-56" readonly></textarea>
-      <button onclick="copyChecklist()" class="w-full py-2 rounded-xl font-bold bg-white text-black mt-2">Copy Checklist</button>
+      <h2 class="text-xl mb-1">✨ AI Inside - No Copy-Paste</h2>
+      <p class="text-xs opacity-80 mb-3">This AI writes INSIDE ApplyPilot using the client's separate boxes.</p>
+      <select id="draftClient" class="field text-black"><option value="">Choose Client...</option></select>
+      <select id="draftType" class="field text-black"><option>Personal Statement / SOP</option><option>PhD Research Proposal Intro</option><option>Grant Proposal Answer</option><option>Investor Pitch Email</option><option>Motivation Letter</option></select>
+      <input id="draftTarget" placeholder="Target - e.g. Chevening / Leeds PhD / i3 Fund" class="field text-black">
+      <button onclick="generateDraftInside()" class="w-full py-3 rounded-xl font-bold" style="background:#E9C46A;color:#2B1E3B">✨ Generate Draft Inside App</button>
+      <textarea id="draftOutput" class="w-full p-3 rounded-xl text-black mt-3 h-72" placeholder="Your draft will appear here..."></textarea>
+      <button onclick="copyDraft()" class="w-full py-2 rounded-xl font-bold bg-white text-black mt-2">Copy Draft</button>
     </div>
   </div>
 
-  <!-- DRAFTER -->
-  <div id="tab-drafter" class="hidden">
+  <div id="tab-backup" class="hidden">
     <div class="card bg-white p-5 shadow-sm">
-      <h2 class="text-xl mb-1">AI Drafter</h2>
-      <p class="text-sm text-gray-500 mb-3">Generate prompt → Paste into ChatGPT / Meta AI</p>
-      <select id="draftType" class="w-full bg-[#FFF6EC] border p-3 rounded-xl mb-2">
-        <option>Personal Statement / SOP</option><option>Grant Proposal Answer</option><option>Investor Pitch Email</option><option>CV Tailoring</option><option>Motivation Letter</option>
-      </select>
-      <input id="draftTarget" placeholder="Target - e.g. Chevening / Leeds MSc" class="w-full bg-[#FFF6EC] border p-3 rounded-xl mb-2">
-      <textarea id="draftProfile" placeholder="Paste client profile here..." class="w-full bg-[#FFF6EC] border p-3 rounded-xl mb-2 h-24"></textarea>
-      <button onclick="generatePrompt()" class="w-full py-3 rounded-xl font-bold text-white" style="background:#8A9A5B">Generate Prompt ✨</button>
-      <textarea id="promptOutput" class="w-full bg-[#FFF6EC] border p-3 rounded-xl mt-3 h-48" readonly></textarea>
-      <button onclick="copyPrompt()" class="w-full py-3 rounded-xl font-bold text-white mt-2" style="background:#2B1E3B">Copy Prompt</button>
+      <h2 class="text-xl mb-2">💾 Save Even If You Change Phone</h2>
+      <p class="text-sm text-gray-600 mb-3">Your data is saved on this phone. To move to a new phone: 1. Export Backup here 2. Open ApplyPilot on new phone 3. Import Backup there.</p>
+      <button onclick="exportBackup()" class="w-full py-3 rounded-xl font-bold text-white mb-2" style="background:#8A9A5B">⬇️ Export Backup (Download File)</button>
+      <label class="block text-sm font-bold mb-1">Import Backup File:</label>
+      <input type="file" id="importFile" accept=".json" onchange="importBackup(event)" class="w-full bg-[#FFF6EC] border p-3 rounded-xl mb-2">
+      <textarea id="backupCode" class="w-full bg-[#FFF6EC] border p-3 rounded-xl h-24 text-xs" placeholder="Or paste backup code here..."></textarea>
+      <button onclick="copyBackupCode()" class="w-full py-2 rounded-xl font-bold mt-2" style="background:#E9C46A">Copy Backup Code</button>
     </div>
   </div>
 </div>
 <script src="app.js"></script>
 <script>
-// FIX - This overrides the old showTab and forces black to move
 function showTab(tab){
-  var tabs = ['clients','opps','suggest','drafter'];
-  for(var i=0; i<tabs.length; i++){
-    var t = tabs[i];
-    document.getElementById('tab-'+t).classList.add('hidden');
-    var b = document.getElementById('btn-'+t);
-    if(b){
-      b.style.setProperty('background', 'white', 'important');
-      b.style.setProperty('color', '#2B1E3B', 'important');
-      b.style.setProperty('border', '1px solid #ddd', 'important');
-    }
-  }
+  var tabs=['clients','opps','drafter','backup'];
+  for(var i=0;i<tabs.length;i++){var t=tabs[i];document.getElementById('tab-'+t).classList.add('hidden');var b=document.getElementById('btn-'+t);if(b){b.style.setProperty('background','white','important');b.style.setProperty('color','#2B1E3B','important');}}
   document.getElementById('tab-'+tab).classList.remove('hidden');
-  var activeBtn = document.getElementById('btn-'+tab);
-  if(activeBtn){
-    activeBtn.style.setProperty('background', '#2B1E3B', 'important');
-    activeBtn.style.setProperty('color', 'white', 'important');
-    activeBtn.style.setProperty('border', '1px solid #2B1E3B', 'important');
-  }
+  var a=document.getElementById('btn-'+tab);if(a){a.style.setProperty('background','#2B1E3B','important');a.style.setProperty('color','white','important');}
 }
 </script>
 </body>
