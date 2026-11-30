@@ -116,6 +116,11 @@ function showTab(tab){
   document.getElementById('tab-'+tab).classList.remove('hidden');
   var a=document.getElementById('btn-'+tab);if(a){a.style.setProperty('background','#2B1E3B','important');a.style.setProperty('color','white','important');}
 }
+  function toggleClientType(){
+  var isFounder = document.getElementById('clientType').value.includes('Founder');
+  document.getElementById('studyFields').style.display = isFounder ? 'none' : 'block';
+  document.getElementById('founderFields').style.display = isFounder ? 'block' : 'none';
+}
 </script>
 </body>
 </html>
