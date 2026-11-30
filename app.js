@@ -18,6 +18,7 @@ function fillClientSelects(){
   document.getElementById('draftClient').innerHTML = `<option value="">Choose Client...</option>`+opts;
 }
 function addClient(){
+  if(!document.getElementById('clientType').value) return alert('Please pick Select -> Study Abroad or Founder first');
   let isFounder = document.getElementById('clientType').value.includes('Founder');
   let c={name:document.getElementById('clientName').value,type:document.getElementById('clientType').value,
   country:isFounder?document.getElementById('fCountry').value:document.getElementById('clientCountry').value,
