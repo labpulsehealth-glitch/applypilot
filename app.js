@@ -18,7 +18,13 @@ function fillClientSelects(){
   document.getElementById('draftClient').innerHTML = `<option value="">Choose Client...</option>`+opts;
 }
 function addClient(){
-  let c={name:document.getElementById('clientName').value,type:document.getElementById('clientType').value,country:document.getElementById('clientCountry').value,course:document.getElementById('clientCourse').value,grade:document.getElementById('clientGrade').value,budget:document.getElementById('clientBudget').value,profile:document.getElementById('clientProfile').value,projects:[]};
+  let isFounder = document.getElementById('clientType').value.includes('Founder');
+  let c={name:document.getElementById('clientName').value,type:document.getElementById('clientType').value,
+  country:isFounder?document.getElementById('fCountry').value:document.getElementById('clientCountry').value,
+  course:isFounder?document.getElementById('fCourse').value:document.getElementById('clientCourse').value,
+  grade:isFounder?document.getElementById('fGrade').value:document.getElementById('clientGrade').value,
+  budget:isFounder?document.getElementById('fBudget').value:document.getElementById('clientBudget').value,
+  profile:document.getElementById('clientProfile').value,projects:[]};
   if(!c.name) return alert('Add name');
   clients.push(c); saveAll(); renderAll(); alert('Client saved with separate boxes!');
 }
