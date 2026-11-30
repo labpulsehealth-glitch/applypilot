@@ -129,5 +129,28 @@
   </div>
 </div>
 <script src="app.js"></script>
+<script>
+// FIX - This overrides the old showTab and forces black to move
+function showTab(tab){
+  var tabs = ['clients','opps','suggest','drafter'];
+  for(var i=0; i<tabs.length; i++){
+    var t = tabs[i];
+    document.getElementById('tab-'+t).classList.add('hidden');
+    var b = document.getElementById('btn-'+t);
+    if(b){
+      b.style.setProperty('background', 'white', 'important');
+      b.style.setProperty('color', '#2B1E3B', 'important');
+      b.style.setProperty('border', '1px solid #ddd', 'important');
+    }
+  }
+  document.getElementById('tab-'+tab).classList.remove('hidden');
+  var activeBtn = document.getElementById('btn-'+tab);
+  if(activeBtn){
+    activeBtn.style.setProperty('background', '#2B1E3B', 'important');
+    activeBtn.style.setProperty('color', 'white', 'important');
+    activeBtn.style.setProperty('border', '1px solid #2B1E3B', 'important');
+  }
+}
+</script>
 </body>
 </html>
