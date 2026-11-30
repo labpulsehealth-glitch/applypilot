@@ -1,8 +1,8 @@
 body{font-family:'Inter',sans-serif;background:#FFF6EC;margin:0}
 h1,h2,.serif{font-family:'Fraunces',serif}
 .card{border-radius:20px}
+.field{width:100%;background:#FFF6EC;border:1px solid #e5e5e5;padding:12px;border-radius:12px;margin-bottom:10px;outline:none}
+.field:focus{border-color:#E76F51 !important}
 .no-scrollbar::-webkit-scrollbar{display:none}
 .tab-btn{padding:10px 20px;border-radius:999px;font-weight:700;background:white;border:1px solid #ddd;color:#2B1E3B;white-space:nowrap}
-.tab-btn.active{background:#2B1E3B !important;color:white !important;border-color:#2B1E3B}
-input,select,textarea{outline:none}
-input:focus,select:focus,textarea:focus{border-color:#E76F51 !important}
+.mini-box{background:#FFF6EC;border-radius:12px;padding:8px 10px;font-size:13px}
