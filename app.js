@@ -6,17 +6,14 @@ function unlock(){
 function showTab(tab){
   ['clients','opps','suggest','drafter'].forEach(t=>{
     document.getElementById('tab-'+t).classList.add('hidden');
-    document.getElementById('btn-'+t).style.background='white';
-    document.getElementById('btn-'+t).style.color='black';
+    document.getElementById('btn-'+t).classList.remove('active');
   });
   document.getElementById('tab-'+tab).classList.remove('hidden');
-  document.getElementById('btn-'+tab).style.background='#2B1E3B';
-  document.getElementById('btn-'+tab).style.color='white';
+  document.getElementById('btn-'+tab).classList.add('active');
 }
 let clients = JSON.parse(localStorage.getItem('ap_clients')||'[]');
 let opps = JSON.parse(localStorage.getItem('ap_opps')||'[]');
 renderClients(); renderOpps(); updateStats();
-
 function updateStats(){
   document.getElementById('statClients').innerText = clients.length;
   document.getElementById('statOpps').innerText = opps.length;
@@ -76,11 +73,11 @@ function renderOpps(){
 function deleteOpp(i){ opps.splice(i,1); localStorage.setItem('ap_opps',JSON.stringify(opps)); renderOpps(); updateStats(); }
 function generatePrompt(){
   const type=document.getElementById('draftType').value, target=document.getElementById('draftTarget').value, profile=document.getElementById('draftProfile').value;
-  document.getElementById('promptOutput').value = `You are an expert application writer for study abroad, grants, and investors.\n\nTASK: Write a ${type} for: ${target}\n\nCLIENT PROFILE:\n${profile}\n\nRULES:\n1. Use ONLY facts from profile. Do NOT invent grades or achievements.\n2. Make it specific to ${target} - why this school/grant/investor is a fit.\n3. Professional, confident, human tone. Not robotic.\n4. Structure: Hook -> Background -> Why this opportunity -> What they will do after -> Closing.\n5. Under 500 words.\n6. At end, list [MISSING INFO] needed to submit.\n\nWrite draft now.`;
+  document.getElementById('promptOutput').value = `You are an expert application writer.\n\nTASK: Write a ${type} for: ${target}\n\nCLIENT PROFILE:\n${profile}\n\nRULES:\n1. Use ONLY facts from profile. Do NOT invent grades.\n2. Make it specific to ${target}.\n3. Professional, human tone.\n4. Structure: Hook -> Background -> Why this opportunity -> What they will do after -> Closing.\n5. Under 500 words.\n6. At end, list [MISSING INFO] needed to submit.`;
 }
-function copyPrompt(){ let el=document.getElementById('promptOutput'); el.select(); document.execCommand('copy'); alert('Copied! Paste into ChatGPT / Meta AI'); }
+function copyPrompt(){ let el=document.getElementById('promptOutput'); el.select(); document.execCommand('copy'); alert('Copied!'); }
 function generateChecklist(){
   const link=document.getElementById('suggestLink').value, client=document.getElementById('suggestClient').value;
-  document.getElementById('checklistOutput').value = `OPPORTUNITY CHECK for ${client}\nLink: ${link}\n\nBefore you add this, verify:\n1. DEADLINE: What is the exact deadline? Is it still open? (Check official site, not Instagram)\n2. ELIGIBILITY: Does ${client} meet grade / age / country / sector requirement? Yes/No?\n3. COST: Tuition / Application fee / Grant amount? What is the real amount?\n4. DOCUMENTS: What documents are required? Passport, CV, Transcript, SOP, Reference?\n5. FIT SCORE: Out of 100, how well does this fit ${client}? Why?\n6. RED FLAG: Is it asking for payment to apply? If yes, STOP and verify.\n\nIf all 6 are clear, add it to Opportunities tab with Fit Score.`;
+  document.getElementById('checklistOutput').value = `OPPORTUNITY CHECK for ${client}\nLink: ${link}\n\n1. DEADLINE: Exact deadline? Still open?\n2. ELIGIBILITY: Does ${client} meet grade / country / sector?\n3. COST: Tuition / Fee / Grant amount?\n4. DOCUMENTS: Passport, CV, Transcript, SOP, Reference?\n5. FIT SCORE: Out of 100, how well does it fit?\n6. RED FLAG: Asking for payment to apply? If yes, verify.`;
 }
 function copyChecklist(){ let el=document.getElementById('checklistOutput'); el.select(); document.execCommand('copy'); alert('Checklist copied!'); }
