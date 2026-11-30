@@ -112,18 +112,28 @@
 <script src="app.js"></script>
 <script>
 function showTab(tab){
-  var tabs=['clients','opps','drafter','backup'];
-  for(var i=0;i<tabs.length;i++){var t=tabs[i];document.getElementById('tab-'+t).classList.add('hidden');var b=document.getElementById('btn-'+t);if(b){b.style.setProperty('background','white','important');b.style.setProperty('color','#2B1E3B','important');}}
-  document.getElementById('tab-'+tab).classList.remove('hidden');
-  var a=document.getElementById('btn-'+tab);if(a){a.style.setProperty('background','#2B1E3B','important');a.style.setProperty('color','white','important');}
+  // Hide all 4 tabs
+  var tabs = ['clients','opps','drafter','backup'];
+  for(var i=0;i<tabs.length;i++){
+    var el = document.getElementById('tab-'+tabs[i]);
+    if(el) el.classList.add('hidden');
+    var btn = document.getElementById('btn-'+tabs[i]);
+    if(btn){ btn.style.background='white'; btn.style.color='#2B1E3B'; }
+  }
+  // Show the one you clicked
+  var show = document.getElementById('tab-'+tab);
+  if(show) show.classList.remove('hidden');
+  var activeBtn = document.getElementById('btn-'+tab);
+  if(activeBtn){ activeBtn.style.background='#2B1E3B'; activeBtn.style.color='white'; }
+  window.scrollTo(0,0);
 }
-  function toggleClientType(){
+
+function toggleClientType(){
   var val = document.getElementById('clientType').value;
   document.getElementById('studyFields').style.display = 'none';
   document.getElementById('founderFields').style.display = 'none';
   if(val.includes('Founder')) document.getElementById('founderFields').style.display = 'block';
   else if(val.includes('Study')) document.getElementById('studyFields').style.display = 'block';
-  // if val is empty (Select...), both stay hidden
 }
 </script>
 </body>
