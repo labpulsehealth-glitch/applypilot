@@ -1,3 +1,27 @@
+function unlockApp(){
+  let pin = document.getElementById('pinInput').value.trim();
+  // Your saved PIN or default 1234
+  let savedPin = localStorage.getItem('applypilot_pin') || '1234';
+  if(pin === savedPin){
+    document.getElementById('lockScreen').classList.add('hidden');
+    document.getElementById('mainApp').classList.remove('hidden');
+    localStorage.setItem('applypilot_unlocked', 'yes');
+    if(typeof renderClients === 'function') renderClients();
+    if(typeof renderOpps === 'function') renderOpps();
+  } else {
+    alert('Wrong PIN. Try 1234 if you have not changed it.');
+  }
+}
+
+// Auto-unlock if you already unlocked before, and Enter key works
+document.addEventListener('DOMContentLoaded', function(){
+  let input = document.getElementById('pinInput');
+  if(input){
+    input.addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){ unlockApp(); }
+    });
+  }
+});
 function unlock(){ if(document.getElementById('pinInput').value==='1234'){document.getElementById('lockScreen').style.display='none';} else alert('Wrong PIN - try 1234'); }
 let clients = JSON.parse(localStorage.getItem('ap_v3_clients')||'[]');
 let opps = JSON.parse(localStorage.getItem('ap_v3_opps')||'[]');
