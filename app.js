@@ -53,7 +53,7 @@ function deleteClient(i){ if(!confirm('Delete this client?')) return; clients.sp
 function useInAI(name){ document.getElementById('draftClient').value=name; showTab('drafter'); window.scrollTo(0,0); }
 function daysLeft(d){ if(!d) return 'No date'; let diff=Math.ceil((new Date(d)-new Date())/(1000*60*60*24)); if(diff<0) return '❌ Expired'; if(diff===0) return '🔥 Due TODAY'; if(diff<=7) return `⏳ ${diff} days left`; return `${diff} days left`; }
 function addOpp(){
-  let o={name:document.getElementById('oppName').value,forWho:document.getElementById('oppFor').value,type:document.getElementById('oppType').value,status:document.getElementById('oppStatus').value,deadline:document.getElementById('oppDeadline').value,link:document.getElementById('oppLink').value,fit:document.getElementById('oppFit').value};
+  let o={name:document.getElementById('oppName').value,forWho:document.getElementById('oppFor').value,type:document.getElementById('oppType').value,status:document.getElementById('oppStatus').value,deadline:document.getElementById('oppDeadline').value,link:document.getElementById('oppLink').value,fit:document.getElementById('oppFit').value,approved:false, submitted:false, submittedDate:'', rating:0, ratingNote:''};
   if(!o.name) return alert('Add name'); opps.push(o); saveAll(); renderAll(); alert('Opportunity saved!');
 }
 function renderOpps(){
@@ -62,8 +62,18 @@ function renderOpps(){
     let col=o.status==='Submitted'?'#8A9A5B':o.status==='Drafting'?'#E9C46A':'#E76F51';
     return `<div class="card bg-white p-4 shadow-sm"><div class="flex justify-between"><b class="serif">${o.name}</b><span class="text-xs px-2 py-1 rounded-full font-bold text-white" style="background:${col}">${o.status}</span></div><p class="text-sm text-gray-600">For: ${o.forWho} • ${o.type} • Fit: ${o.fit}%</p><p class="text-sm font-bold mt-1" style="color:#E76F51">${daysLeft(o.deadline)} • ${o.deadline||''}</p><a href="${o.link}" target="_blank" class="text-xs font-bold" style="color:#2B1E3B">Open Link ↗</a><button onclick="deleteOpp(${i})" class="text-xs text-red-500 ml-3">Delete</button></div>`
   }).join('');
+  <p class="text-xs">Approval: ${o.approved ? '✅ Approved by Client' : '⏳ Waiting Approval'} | Submit: ${o.submitted ? '✅ Submitted on '+o.submittedDate : 'Not Submitted'}</p>
+<p class="text-sm">Rating: ${'⭐'.repeat(o.rating)} ${o.rating ? '('+o.rating+'/5)' : 'Not Rated'} ${o.ratingNote ? '- '+o.ratingNote : ''}</p>
+
+<div class="flex gap-2 mt-2 flex-wrap">
+  ${!o.approved ? `<button onclick="approveOpp(${i})" class="px-3 py-1 rounded bg-green-600 text-white text-xs">✅ Approve</button>` : ''}
+  ${o.approved && !o.submitted ? `<button onclick="submitOpp(${i})" class="px-3 py-1 rounded bg-[#2B1E3B] text-white text-xs">🚀 Submit For Me</button>` : ''}
+  <button onclick="rateOpp(${i})" class="px-3 py-1 rounded bg-[#E9C46A] text-xs font-bold">⭐ Rate Application</button>
+</div>
 }
 function deleteOpp(i){ opps.splice(i,1); saveAll(); renderAll(); }
+document.getElementById('draftRatingBox').classList.add('hidden');
+document.getElementById('emailOutput').classList.add('hidden');
 function generateDraftInside(){
   let name=document.getElementById('draftClient').value, type=document.getElementById('draftType').value, target=document.getElementById('draftTarget').value||'this opportunity';
   let c=clients.find(x=>x.name===name); if(!c) return alert('Choose a client first');
@@ -92,4 +102,79 @@ function copyBackupCode(){ let el=document.getElementById('backupCode'); el.sele
 function importBackup(e){
   let file=e.target.files[0]; if(!file) return;
   let reader=new FileReader(); reader.onload=function(){ try{ let d=JSON.parse(reader.result); clients=d.clients||[]; opps=d.opps||[]; saveAll(); renderAll(); alert('Backup restored! Your clients are back.'); }catch(err){ alert('This file is not a valid backup'); } }; reader.readAsText(file);
+}
+function approveOpp(i){
+  let data = JSON.parse(localStorage.getItem('applypilot') || '{"clients":[]}');
+  // Find opp - depends on how you store opps, if opps are inside client projects:
+  // This version works if you store opps in a separate 'opps' list
+  let opps = JSON.parse(localStorage.getItem('applypilot_opps') || '[]');
+  if(confirm('Has the client approved this application?')){
+    opps[i].approved = true;
+    localStorage.setItem('applypilot_opps', JSON.stringify(opps));
+    renderOpps();
+  }
+}
+
+function submitOpp(i){
+  let opps = JSON.parse(localStorage.getItem('applypilot_opps') || '[]');
+  if(!opps[i].approved) return alert('Need client approval first!');
+  if(confirm('Submit '+opps[i].name+' for '+opps[i].for+' now?')){
+    opps[i].submitted = true;
+    opps[i].submittedDate = new Date().toLocaleDateString();
+    opps[i].status = 'Submitted';
+    localStorage.setItem('applypilot_opps', JSON.stringify(opps));
+    renderOpps();
+    alert('✅ Marked as Submitted on '+opps[i].submittedDate+'\n\nNext: Copy the draft from AI Inside and paste into the portal / email, then keep this as your proof.');
+  }
+}
+
+function rateOpp(i){
+  let opps = JSON.parse(localStorage.getItem('applypilot_opps') || '[]');
+  let r = prompt('Rate this application 1 to 5 stars (5 = very strong):', opps[i].rating || '5');
+  if(!r) return;
+  r = parseInt(r);
+  if(r < 1) r = 1; if(r > 5) r = 5;
+  let note = prompt('Why this rating? e.g. Strong SOP, weak CV, missing transcript', opps[i].ratingNote || '');
+  opps[i].rating = r;
+  opps[i].ratingNote = note || '';
+  localStorage.setItem('applypilot_opps', JSON.stringify(opps));
+  renderOpps();
+}
+function rateDraft(){
+  let text = document.getElementById('draftOutput').value || '';
+  if(text.length < 50) return alert('Generate a draft first, then rate it');
+  let score = 3; // start at 3/5
+  let good = []; let improve = [];
+  let lower = text.toLowerCase();
+
+  // Checks - simple but honest
+  if(text.length > 800){ score++; good.push('Good length, detailed'); } else { improve.push('Too short - add 1 more paragraph'); }
+  if(lower.includes('experience') || lower.includes('worked') || lower.includes('project')){ good.push('Has work / experience'); } else { score--; improve.push('Add your work experience / project'); }
+  if(lower.includes('because') || lower.includes('why')){ good.push('Explains why this course / fund'); } else { improve.push('Add WHY you chose this - why this school / fund?'); }
+  if(lower.includes('future') || lower.includes('goal') || lower.includes('plan')){ good.push('Has future goal'); } else { improve.push('Add your future plan after this'); }
+  if(lower.includes('thank')){ good.push('Has polite ending'); } else { improve.push('Add strong ending + thank you'); }
+
+  if(score > 5) score = 5; if(score < 1) score = 1;
+
+  document.getElementById('draftRatingBox').classList.remove('hidden');
+  document.getElementById('draftStars').innerText = '⭐'.repeat(score);
+  document.getElementById('draftScore').innerText = score + '/5 - ' + (score>=4 ? 'Strong 💪' : score==3 ? 'Good, Needs Work' : 'Weak - Needs More');
+  document.getElementById('draftGood').innerText = '✅ Good: ' + (good.join(', ') || 'None yet');
+  document.getElementById('draftImprove').innerText = '⚠️ Needs More: ' + (improve.join(', ') || 'Looks good!');
+}
+
+function generateSubmissionEmail(){
+  let clientName = document.getElementById('draftClient').selectedOptions[0]?.text || 'Client';
+  let type = document.getElementById('draftType').value;
+  let target = document.getElementById('draftTarget').value || 'your program';
+  let email = `Subject: Application Submission - ${clientName} - ${target}\n\nDear Admissions / Grants Team,\n\nI hope you are well.\n\nI am writing to submit the application for ${clientName} for ${target}.\n\nDocument attached: ${type}.\n\n${clientName} is a strong fit for this opportunity and would be grateful for your consideration.\n\nPlease let me know if you need any other document.\n\nThank you for your time.\n\nKind regards,\nFounder, ApplyPilot\nOn behalf of ${clientName}`;
+  let box = document.getElementById('emailOutput');
+  box.classList.remove('hidden');
+  box.value = email;
+}
+
+function copyEmail(){
+  let box = document.getElementById('emailOutput');
+  box.select(); document.execCommand('copy');
+  alert('Email copied! Paste it into Gmail / portal.');
 }
