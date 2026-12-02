@@ -3,190 +3,300 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ApplyPilot V16 - Private</title>
+<title>ApplyPilot V17 - Final</title>
 <link rel="stylesheet" href="style.css">
-<script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui;background:#FFF6EC;color:#2B1E3B}
+.hidden{display:none!important} .card{background:#fff;border-radius:16px} .field{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin-bottom:10px;font-size:15px}
+.tab-btn{padding:10px 16px;border-radius:999px;background:#fff;font-weight:700;border:1px solid #ddd;white-space:nowrap}
+.tab-btn.active{background:#2B1E3B!important;color:#fff!important}
+.mini-box{background:#FFF6EC;border-radius:12px;padding:10px;font-size:13px}
+.btn{width:100%;padding:13px;border:none;border-radius:12px;font-weight:800;cursor:pointer}
+</style>
 </head>
 <body>
-<div id="lockScreen" class="min-h-screen flex items-center justify-center p-5">
-  <div class="card bg-white p-6 w-full max-w-sm text-center">
-    <h1 class="text-2xl font-bold">🔒 ApplyPilot</h1>
-    <p class="text-sm text-gray-500 mt-1">Enter PIN to unlock</p>
-    <input id="pinInput" type="password" inputmode="numeric" placeholder="Enter PIN - try 1234" class="w-full p-3 border rounded-xl mt-4 text-center text-xl">
-    <button type="button" id="unlockBtn" onclick="unlockApp()" class="w-full py-3 rounded-xl font-bold text-white mt-3" style="background:#2B1E3B">Unlock</button>
-    <p class="text-xs text-gray-400 mt-2">Default PIN is 1234.</p>
+
+<!-- LOCK -->
+<div id="lockScreen" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px">
+  <div class="card" style="padding:24px;width:100%;max-width:360px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.08)">
+    <h1 style="font-size:26px;margin:0">🔒 ApplyPilot</h1>
+    <p style="color:#888;font-size:13px">Enter PIN to unlock</p>
+    <input id="pinInput" type="password" inputmode="numeric" placeholder="PIN - try 1234" class="field" style="text-align:center;font-size:20px">
+    <button type="button" id="unlockBtn" onclick="unlockApp()" class="btn" style="background:#2B1E3B;color:#fff">Unlock</button>
+    <p style="font-size:11px;color:#aaa">Default PIN is 1234</p>
   </div>
 </div>
 
+<!-- MAIN -->
 <div id="mainApp" class="hidden">
-<div class="max-w-3xl mx-auto p-4 pb-20">
-  <div class="flex justify-between items-center mb-4">
-    <div><h1 class="text-3xl leading-none" style="color:#2B1E3B">ApplyPilot</h1><p class="text-sm" style="color:#8A9A5B">Applications • Grants • Schools • Investors • V15</p></div>
-    <div class="w-11 h-11 rounded-full flex items-center justify-center text-white font-bold" style="background:#E76F51">F</div>
+<div style="max-width:720px;margin:0 auto;padding:16px 16px 80px">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+    <div><h1 style="margin:0;font-size:32px">ApplyPilot</h1><p style="margin:0;color:#8A9A5B;font-size:13px">Applications • Grants • Schools • Investors • V17</p></div>
+    <div style="width:44px;height:44px;border-radius:50%;background:#E76F51;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800">F</div>
   </div>
 
-  <div class="grid grid-cols-3 gap-3 mb-4">
-    <div class="card p-3 text-white" style="background:#2B1E3B"><p class="text-xs opacity-70">Clients</p><p id="statClients" class="text-2xl font-bold">0</p></div>
-    <div class="card p-3" style="background:#E9C46A"><p class="text-xs opacity-70">Opportunities</p><p id="statOpps" class="text-2xl font-bold">0</p></div>
-    <div class="card p-3 text-white" style="background:#E76F51"><p class="text-xs opacity-70">Due This Week</p><p id="statDue" class="text-2xl font-bold">0</p></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px">
+    <div class="card" style="padding:12px;background:#2B1E3B;color:#fff"><p style="font-size:11px;opacity:.7;margin:0">Clients</p><p id="statClients" style="font-size:24px;font-weight:800;margin:0">0</p></div>
+    <div class="card" style="padding:12px;background:#E9C46A"><p style="font-size:11px;opacity:.7;margin:0">Opportunities</p><p id="statOpps" style="font-size:24px;font-weight:800;margin:0">0</p></div>
+    <div class="card" style="padding:12px;background:#E76F51;color:#fff"><p style="font-size:11px;opacity:.7;margin:0">Due This Week</p><p id="statDue" style="font-size:24px;font-weight:800;margin:0">0</p></div>
   </div>
 
-  <div class="flex gap-2 mb-4 overflow-x-auto no-scrollbar">
+  <div style="display:flex;gap:8px;margin-bottom:14px;overflow-x:auto">
     <button onclick="showTab('clients')" id="btn-clients" class="tab-btn active">Clients</button>
     <button onclick="showTab('opps')" id="btn-opps" class="tab-btn">Opportunities</button>
     <button onclick="showTab('drafter')" id="btn-drafter" class="tab-btn">✨ AI Inside</button>
     <button onclick="showTab('backup')" id="btn-backup" class="tab-btn">Backup</button>
   </div>
 
+  <!-- CLIENTS -->
   <div id="tab-clients">
-    <div class="card bg-white p-5 shadow-sm">
-      <h2 class="text-xl mb-3">Add New Client</h2>
-      <input id="clientName" placeholder="Full Name - e.g. Client Name" class="field">
+    <div class="card" style="padding:20px">
+      <h2 style="margin:0 0 12px">Add New Client</h2>
+      <input id="clientName" placeholder="Full Name - e.g. Adaeze" class="field">
       <select id="clientType" class="field" onchange="toggleClientType()">
-        <option value="" selected disabled>Select...</option>
+        <option value="" selected disabled>Select Type...</option>
         <option>Study Abroad Student</option>
         <option>Founder - Grant / Investor</option>
       </select>
       <div id="studyFields" style="display:none">
-        <input id="clientCountry" placeholder="🌍 Country To Go - e.g. UK / Canada" class="field">
+        <input id="clientCountry" placeholder="🌍 Country - e.g. UK / Canada" class="field">
         <input id="clientGrade" placeholder="🎓 Degree - e.g. PhD / Masters / BSc" class="field">
-        <input id="clientCourse" placeholder="📚 Course of Study - e.g. Public Health" class="field">
-        <input id="clientBudget" placeholder="💰 Budget / Funding - e.g. Fully Funded" class="field">
+        <input id="clientCourse" placeholder="📚 Course - e.g. Public Health" class="field">
+        <input id="clientBudget" placeholder="💰 Budget - e.g. Fully Funded" class="field">
       </div>
       <div id="founderFields" style="display:none">
         <input id="fCountry" placeholder="🌍 Country / Market - e.g. Nigeria" class="field">
-        <input id="fCourse" placeholder="🚀 Startup Name - e.g. Startup 1" class="field">
+        <input id="fCourse" placeholder="🚀 Startup Name" class="field">
         <input id="fGrade" placeholder="📊 Stage - Idea / MVP / Revenue" class="field">
         <input id="fBudget" placeholder="💰 Funding Need - e.g. $10,000 Grant" class="field">
       </div>
-      <textarea id="clientProfile" placeholder="Other Notes: CV summary, work experience..." class="field h-20"></textarea>
-      <button onclick="addClient()" class="w-full py-3 rounded-xl font-bold text-white" style="background:#E76F51">+ Save Client</button>
+      <textarea id="clientProfile" placeholder="Other Notes: CV, work experience..." class="field" style="height:70px"></textarea>
+      <button type="button" onclick="addClient()" class="btn" style="background:#E76F51;color:#fff">+ Save Client</button>
+      <p id="clientMsg" style="font-size:12px;color:green;text-align:center"></p>
     </div>
-    <div id="clientList" class="mt-4 space-y-3"></div>
+    <div id="clientList" style="margin-top:14px;display:flex;flex-direction:column;gap:12px"></div>
   </div>
 
+  <!-- OPPS -->
   <div id="tab-opps" class="hidden">
-    <div class="card bg-white p-5 shadow-sm">
-      <h2 class="text-xl mb-3">Add Opportunity</h2>
+    <div class="card" style="padding:20px">
+      <h2 style="margin:0 0 12px">Add Opportunity</h2>
       <input id="oppName" placeholder="e.g. University of Leeds / i3 Fund" class="field">
-      <select id="oppFor" class="field"><option value="">For which client? - Add client first</option></select>
-      <div class="flex gap-2">
-        <select id="oppType" class="field flex-1"><option>School</option><option>Grant</option><option>Investor</option><option>Scholarship</option></select>
-        <select id="oppStatus" class="field flex-1"><option>Not Started</option><option>Drafting</option><option>Waiting for Client</option><option>Submitted</option></select>
+      <select id="oppFor" class="field"><option value="">For which client?</option></select>
+      <div style="display:flex;gap:8px">
+        <select id="oppType" class="field"><option>School</option><option>Grant</option><option>Investor</option><option>Scholarship</option></select>
+        <select id="oppStatus" class="field"><option>Not Started</option><option>Drafting</option><option>Waiting for Client</option><option>Submitted</option></select>
       </div>
       <input id="oppDeadline" type="date" class="field">
       <input id="oppLink" placeholder="Link" class="field">
-      <label class="text-sm font-bold">Fit Score: <span id="fitLabel">80%</span></label>
-      <input id="oppFit" type="range" min="0" max="100" value="80" oninput="document.getElementById('fitLabel').innerText=this.value+'%'" class="w-full mb-3">
-      <button onclick="addOpp()" class="w-full py-3 rounded-xl font-bold text-white" style="background:#2B1E3B">+ Save Opportunity</button>
+      <label style="font-size:13px;font-weight:700">Fit Score: <span id="fitLabel">80%</span></label>
+      <input id="oppFit" type="range" min="0" max="100" value="80" oninput="document.getElementById('fitLabel').innerText=this.value+'%'" style="width:100%;margin-bottom:12px">
+      <button type="button" onclick="addOpp()" class="btn" style="background:#2B1E3B;color:#fff">+ Save Opportunity</button>
     </div>
-    <div id="oppList" class="mt-4 space-y-3"></div>
-
-    <!-- ONLY ONE Submit Pack Now - Fixed -->
-    <div id="submitPackBox" class="card bg-white p-5 shadow-sm mt-4 hidden">
-      <h2 class="text-xl mb-1">🚀 Submit Pack - Ready In 1 Tap</h2>
-      <p id="submitPackFor" class="text-sm text-gray-600 mb-3"></p>
-      <p><b>1. Email:</b></p>
-      <textarea id="packEmail" class="w-full p-3 border rounded-xl h-36 text-sm"></textarea>
-      <button onclick="copyPackEmail()" class="w-full py-2 rounded-xl font-bold" style="background:#E9C46A">Copy Email</button>
-      <p class="mt-3"><b>2. Draft / SOP To Paste:</b></p>
-      <textarea id="packDraft" class="w-full p-3 border rounded-xl h-36 text-sm" placeholder="Your last generated draft will appear here"></textarea>
-      <button onclick="copyPackDraft()" class="w-full py-2 rounded-xl font-bold bg-black text-white">Copy Draft</button>
-      <p class="mt-3"><b>3. Checklist:</b></p>
-      <p id="packChecklist" class="bg-[#FFF6EC] p-3 rounded-xl"></p>
-      <a id="packLink" href="#" target="_blank" class="block text-center w-full py-3 rounded-xl font-bold text-white mt-2" style="background:#2B1E3B">🔗 Open Portal / Link</a>
+    <div id="oppList" style="margin-top:14px;display:flex;flex-direction:column;gap:12px"></div>
+    <div id="submitPackBox" class="card hidden" style="padding:20px;margin-top:14px">
+      <h2 style="margin:0">🚀 Submit Pack</h2>
+      <p id="submitPackFor" style="font-size:13px;color:#666"></p>
+      <p><b>1. Email:</b></p><textarea id="packEmail" class="field" style="height:130px"></textarea>
+      <button type="button" onclick="copyPackEmail()" class="btn" style="background:#E9C46A">Copy Email</button>
+      <p style="margin-top:12px"><b>2. Draft / SOP:</b></p><textarea id="packDraft" class="field" style="height:130px"></textarea>
+      <button type="button" onclick="copyPackDraft()" class="btn" style="background:#111;color:#fff">Copy Draft</button>
+      <p style="margin-top:12px"><b>3. Checklist:</b></p><p id="packChecklist" style="background:#FFF6EC;padding:12px;border-radius:12px;font-size:13px"></p>
+      <a id="packLink" href="#" target="_blank" class="btn" style="display:block;text-align:center;background:#2B1E3B;color:#fff;text-decoration:none">🔗 Open Portal</a>
     </div>
   </div>
 
+  <!-- DRAFTER -->
   <div id="tab-drafter" class="hidden">
-    <div class="card p-5 text-white" style="background:#2B1E3B">
-      <h2 class="text-xl mb-1">✨ AI Inside - No Copy-Paste</h2>
-      <p class="text-xs opacity-80 mb-3">This AI writes INSIDE ApplyPilot using the client's separate boxes.</p>
-      <select id="draftClient" class="field text-black"><option value="">Choose Client...</option></select>
-      <select id="draftType" class="field text-black"><option>Personal Statement / SOP</option><option>PhD Research Proposal Intro</option><option>Grant Proposal Answer</option><option>Investor Pitch Email</option><option>Motivation Letter</option></select>
-      <input id="draftTarget" placeholder="Target - e.g. Chevening / Leeds PhD / i3 Fund" class="field text-black">
-      <button onclick="generateDraftInside()" class="w-full py-3 rounded-xl font-bold" style="background:#E9C46A;color:#2B1E3B">✨ Generate Draft Inside App</button>
-      <textarea id="draftOutput" class="w-full p-3 rounded-xl text-black mt-3 h-72" placeholder="Your draft will appear here..."></textarea>
-      <button onclick="copyDraft()" class="w-full py-2 rounded-xl font-bold bg-white text-black mt-2">Copy Draft</button>
-      <div id="draftRatingBox" class="bg-white text-black rounded-xl p-3 mt-3 hidden">
-        <p class="font-bold">⭐ Draft Strength: <span id="draftStars"></span> <span id="draftScore"></span></p>
-        <p id="draftGood" class="text-sm text-green-700 mt-1"></p>
-        <p id="draftImprove" class="text-sm text-orange-700 mt-1"></p>
+    <div class="card" style="padding:20px;background:#2B1E3B;color:#fff">
+      <h2 style="margin:0">✨ AI Inside - No Copy-Paste</h2>
+      <p style="font-size:12px;opacity:.8">Writes inside ApplyPilot from client boxes.</p>
+      <select id="draftClient" class="field"><option value="">Choose Client...</option></select>
+      <select id="draftType" class="field"><option>Personal Statement / SOP</option><option>PhD Research Proposal Intro</option><option>Grant Proposal Answer</option><option>Investor Pitch Email</option><option>Motivation Letter</option></select>
+      <input id="draftTarget" placeholder="Target - e.g. Chevening / Leeds PhD / i3 Fund" class="field">
+      <button type="button" onclick="generateDraftInside()" class="btn" style="background:#E9C46A;color:#2B1E3B">✨ Generate Draft Inside App</button>
+      <textarea id="draftOutput" class="field" style="height:280px;margin-top:12px" placeholder="Your draft will appear here..."></textarea>
+      <button type="button" onclick="copyDraft()" class="btn" style="background:#fff;color:#000">Copy Draft</button>
+      <div id="draftRatingBox" class="hidden" style="background:#fff;color:#000;border-radius:12px;padding:12px;margin-top:12px">
+        <p style="font-weight:800;margin:0">⭐ Draft Strength: <span id="draftStars"></span> <span id="draftScore"></span></p>
+        <p id="draftGood" style="font-size:13px;color:green"></p><p id="draftImprove" style="font-size:13px;color:#d97706"></p>
       </div>
-      <button onclick="rateDraft()" class="w-full py-2 rounded-xl font-bold bg-white text-black mt-2">⭐ Rate My Draft - How Strong Is It?</button>
-      <button onclick="generateSubmissionEmail()" class="w-full py-2 rounded-xl font-bold mt-2" style="background:#E76F51;color:white">📧 Generate Short Submission Email</button>
-      <textarea id="emailOutput" class="w-full p-3 rounded-xl text-black mt-3 h-32 hidden" placeholder="Your submission email will appear here..."></textarea>
-      <button onclick="copyEmail()" class="w-full py-2 rounded-xl font-bold bg-white text-black mt-2">Copy Email</button>
+      <button type="button" onclick="rateDraft()" class="btn" style="background:#fff;color:#000;margin-top:10px">⭐ Rate My Draft</button>
+      <button type="button" onclick="generateSubmissionEmail()" class="btn" style="background:#E76F51;color:#fff;margin-top:10px">📧 Generate Submission Email</button>
+      <textarea id="emailOutput" class="field hidden" style="height:120px;margin-top:12px" placeholder="Email will appear here..."></textarea>
+      <button type="button" onclick="copyEmail()" class="btn" style="background:#fff;color:#000;margin-top:8px">Copy Email</button>
     </div>
   </div>
 
+  <!-- BACKUP -->
   <div id="tab-backup" class="hidden">
-    <div class="card bg-white p-5 shadow-sm">
-      <h2 class="text-xl mb-2">💾 Save Even If You Change Phone</h2>
-      <p class="text-sm text-gray-600 mb-3">Your data is saved on this phone. To move to a new phone: 1. Export Backup here 2. Open ApplyPilot on new phone 3. Import Backup there.</p>
-      <button onclick="exportBackup()" class="w-full py-3 rounded-xl font-bold text-white mb-2" style="background:#8A9A5B">⬇️ Export Backup (Download File)</button>
-      <label class="block text-sm font-bold mb-1">Import Backup File:</label>
-      <input type="file" id="importFile" accept=".json" onchange="importBackup(event)" class="w-full bg-[#FFF6EC] border p-3 rounded-xl mb-2">
-      <textarea id="backupCode" class="w-full bg-[#FFF6EC] border p-3 rounded-xl h-24 text-xs" placeholder="Or paste backup code here..."></textarea>
-      <button onclick="copyBackupCode()" class="w-full py-2 rounded-xl font-bold mt-2" style="background:#E9C46A">Copy Backup Code</button>
+    <div class="card" style="padding:20px">
+      <h2 style="margin:0 0 8px">💾 Backup</h2>
+      <p style="font-size:13px;color:#666">Export to move to new phone, Import to restore.</p>
+      <button type="button" onclick="exportBackup()" class="btn" style="background:#8A9A5B;color:#fff">⬇️ Export Backup</button>
+      <input type="file" id="importFile" accept=".json" onchange="importBackup(event)" class="field" style="margin-top:12px;background:#FFF6EC">
+      <textarea id="backupCode" class="field" style="height:90px;font-size:11px" placeholder="Backup code..."></textarea>
+      <button type="button" onclick="copyBackupCode()" class="btn" style="background:#E9C46A">Copy Backup Code</button>
     </div>
   </div>
+</div>
+</div>
 
-</div>
-</div>
-<script src="app.js?v=16"></script>
 <script>
+// ===== DATA - NO app.js NEEDED =====
+let clients = []; let opps = [];
+try{ clients = JSON.parse(localStorage.getItem('ap_v3_clients')||'[]'); }catch(e){ clients=[]; }
+try{ opps = JSON.parse(localStorage.getItem('ap_v3_opps')||'[]'); }catch(e){ opps=[]; }
+function saveAll(){ localStorage.setItem('ap_v3_clients', JSON.stringify(clients)); localStorage.setItem('ap_v3_opps', JSON.stringify(opps)); }
+function unlockApp(){
+  var pin = document.getElementById('pinInput').value.trim();
+  var saved = localStorage.getItem('applypilot_pin') || '1234';
+  if(pin === saved){
+    document.getElementById('lockScreen').style.display='none';
+    document.getElementById('mainApp').classList.remove('hidden');
+    renderAll();
+  } else alert('Wrong PIN. Try 1234');
+}
 function showTab(tab){
-  var tabs = ['clients','opps','drafter','backup'];
-  for(var i=0;i<tabs.length;i++){
-    var el = document.getElementById('tab-'+tabs[i]);
-    if(el) el.classList.add('hidden');
-    var btn = document.getElementById('btn-'+tabs[i]);
-    if(btn){ btn.style.background='white'; btn.style.color='#2B1E3B'; }
-  }
-  var show = document.getElementById('tab-'+tab);
-  if(show) show.classList.remove('hidden');
-  var activeBtn = document.getElementById('btn-'+tab);
-  if(activeBtn){ activeBtn.style.background='#2B1E3B'; activeBtn.style.color='white'; }
+  ['clients','opps','drafter','backup'].forEach(function(t){
+    document.getElementById('tab-'+t).classList.add('hidden');
+    document.getElementById('btn-'+t).classList.remove('active');
+  });
+  document.getElementById('tab-'+tab).classList.remove('hidden');
+  document.getElementById('btn-'+tab).classList.add('active');
   window.scrollTo(0,0);
 }
 function toggleClientType(){
-  var val = document.getElementById('clientType').value;
-  document.getElementById('studyFields').style.display = 'none';
-  document.getElementById('founderFields').style.display = 'none';
-  if(val.includes('Founder')) document.getElementById('founderFields').style.display = 'block';
-  else if(val.includes('Study')) document.getElementById('studyFields').style.display = 'block';
+  var v = document.getElementById('clientType').value || '';
+  document.getElementById('studyFields').style.display='none';
+  document.getElementById('founderFields').style.display='none';
+  if(v.includes('Founder')) document.getElementById('founderFields').style.display='block';
+  if(v.includes('Study')) document.getElementById('studyFields').style.display='block';
 }
-</script>
-  <script>
-// INLINE UNLOCK - works even if app.js fails to load / no network
-function unlockApp(){
-  try{
-    var input = document.getElementById('pinInput');
-    var pin = input ? input.value.trim() : '';
-    var savedPin = '1234';
-    try{ savedPin = localStorage.getItem('applypilot_pin') || '1234'; }catch(e){}
-    if(pin === savedPin){
-      document.getElementById('lockScreen').style.display = 'none';
-      document.getElementById('mainApp').classList.remove('hidden');
-      document.getElementById('mainApp').style.display = 'block';
-      // Try to render if app.js loaded
-      if(typeof renderAll === 'function'){ renderAll(); }
-    } else {
-      alert('Wrong PIN. Try 1234');
-    }
-  }catch(err){
-    alert('Unlock error: ' + err.message);
-  }
+function renderAll(){ renderClients(); renderOpps(); updateStats(); fillClientSelects(); }
+function updateStats(){
+  document.getElementById('statClients').innerText = clients.length;
+  document.getElementById('statOpps').innerText = opps.length;
+  var now = new Date(); var due = opps.filter(function(o){ if(!o.deadline) return false; var d=(new Date(o.deadline)-now)/86400000; return d>=0 && d<=7; }).length;
+  document.getElementById('statDue').innerText = due;
 }
-// Make button work even if onclick fails
+function fillClientSelects(){
+  var opts = clients.map(function(c){ return '<option value="'+c.name+'">'+c.name+'</option>'; }).join('');
+  document.getElementById('oppFor').innerHTML = '<option value="">For which client?</option>'+opts;
+  document.getElementById('draftClient').innerHTML = '<option value="">Choose Client...</option>'+opts;
+}
+function addClient(){
+  var type = document.getElementById('clientType').value;
+  var name = document.getElementById('clientName').value.trim();
+  if(!name){ alert('Add client name first'); return; }
+  if(!type){ alert('Please pick Study Abroad or Founder first'); return; }
+  var isF = type.includes('Founder');
+  var c = { name:name, type:type,
+    country: isF ? document.getElementById('fCountry').value : document.getElementById('clientCountry').value,
+    course: isF ? document.getElementById('fCourse').value : document.getElementById('clientCourse').value,
+    grade: isF ? document.getElementById('fGrade').value : document.getElementById('clientGrade').value,
+    budget: isF ? document.getElementById('fBudget').value : document.getElementById('clientBudget').value,
+    profile: document.getElementById('clientProfile').value, projects:[] };
+  clients.push(c); saveAll(); renderAll();
+  document.getElementById('clientMsg').innerText = '✅ Saved: ' + name;
+  document.getElementById('clientName').value=''; document.getElementById('clientProfile').value='';
+  alert('Client saved: ' + name);
+}
+function renderClients(){
+  document.getElementById('clientList').innerHTML = clients.map(function(c,i){
+    var bg = c.type.includes('Study') ? '#F4A9B8' : '#E9C46A';
+    var proj = (c.projects||[]).map(function(p,pi){ return '<div style="display:flex;justify-content:space-between;background:#fff;border:1px solid #eee;border-radius:10px;padding:8px 10px;margin-top:6px;font-size:13px"><span>📌 <b>'+p.name+'</b></span><button onclick="deleteProject('+i+','+pi+')" style="color:red;border:none;background:none">x</button></div>'; }).join('');
+    return '<div class="card" style="padding:16px;border-left:8px solid '+bg+'"><div style="display:flex;justify-content:space-between"><b style="font-size:18px">'+c.name+'</b><span style="font-size:11px;padding:4px 8px;border-radius:999px;background:'+bg+'">'+c.type+'</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px"><div class="mini-box">🌍 <b>Country</b><br>'+(c.country||'-')+'</div><div class="mini-box">🎓 <b>Degree</b><br>'+(c.grade||'-')+'</div><div class="mini-box">📚 <b>Course</b><br>'+(c.course||'-')+'</div><div class="mini-box">💰 <b>Budget</b><br>'+(c.budget||'-')+'</div></div>'+(c.profile?'<p style="font-size:12px;color:#666">Notes: '+c.profile+'</p>':'')+'<p style="font-size:13px;font-weight:700;margin-top:10px">Projects:</p>'+(proj||'<p style="font-size:12px;color:#999">No project yet</p>')+'<div style="display:flex;gap:8px;margin-top:8px"><input id="proj-'+i+'" placeholder="Add project" class="field" style="margin:0"><button onclick="addProject('+i+')" style="padding:0 16px;border-radius:12px;background:#2B1E3B;color:#fff;font-weight:800;border:none">+ Add</button></div><div style="display:flex;gap:14px;margin-top:12px"><button onclick="useInAI(\''+c.name+'\')" style="font-size:12px;font-weight:800;color:#E76F51;border:none;background:none">✨ Use in AI →</button><button onclick="deleteClient('+i+')" style="font-size:12px;color:red;border:none;background:none">Delete Client</button></div></div>';
+  }).join('');
+}
+function addProject(i){ var inp=document.getElementById('proj-'+i); if(!inp.value) return alert('Type project name'); clients[i].projects=clients[i].projects||[]; clients[i].projects.push({name:inp.value}); saveAll(); renderAll(); }
+function deleteProject(i,pi){ clients[i].projects.splice(pi,1); saveAll(); renderAll(); }
+function deleteClient(i){ if(!confirm('Delete this client?')) return; clients.splice(i,1); saveAll(); renderAll(); }
+function useInAI(name){ document.getElementById('draftClient').value=name; showTab('drafter'); }
+function daysLeft(d){ if(!d) return 'No date'; var diff=Math.ceil((new Date(d)-new Date())/86400000); if(diff<0) return '❌ Expired'; if(diff===0) return '🔥 Due TODAY'; if(diff<=7) return '⏳ '+diff+' days left'; return diff+' days left'; }
+function addOpp(){
+  var o={name:document.getElementById('oppName').value.trim(), forWho:document.getElementById('oppFor').value, type:document.getElementById('oppType').value, status:document.getElementById('oppStatus').value, deadline:document.getElementById('oppDeadline').value, link:document.getElementById('oppLink').value, fit:document.getElementById('oppFit').value, approved:false, submitted:false, submittedDate:'', rating:0, ratingNote:''};
+  if(!o.name) return alert('Add opportunity name');
+  opps.push(o); saveAll(); renderAll(); alert('Opportunity saved: '+o.name);
+}
+function renderOpps(){
+  document.getElementById('oppList').innerHTML = opps.map(function(o,i){
+    var col = o.status==='Submitted' ? '#8A9A5B' : o.status==='Drafting' ? '#E9C46A' : '#E76F51';
+    return '<div class="card" style="padding:16px"><div style="display:flex;justify-content:space-between"><b>'+o.name+'</b><span style="font-size:11px;padding:4px 8px;border-radius:999px;color:#fff;font-weight:700;background:'+col+'">'+o.status+'</span></div><p style="font-size:13px;color:#666;margin:6px 0">For: '+(o.forWho||'-')+' • '+o.type+' • Fit: '+o.fit+'%</p><p style="font-size:13px;font-weight:700;color:#E76F51">'+daysLeft(o.deadline)+' • '+(o.deadline||'')+'</p><p style="font-size:12px">Approval: '+(o.approved?'✅ Approved':'⏳ Waiting')+' | Submit: '+(o.submitted?'✅ '+o.submittedDate:'Not Submitted')+'</p><p style="font-size:13px">Rating: '+('⭐'.repeat(o.rating||0))+' '+(o.rating?'('+o.rating+'/5)':'Not Rated')+' '+(o.ratingNote?'- '+o.ratingNote:'')+'</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">'+(!o.approved?'<button onclick="approveOpp('+i+')" style="padding:6px 10px;border-radius:8px;background:green;color:#fff;border:none;font-size:12px">✅ Approve</button>':'')+(o.approved&&!o.submitted?'<button onclick="submitOpp('+i+')" style="padding:6px 10px;border-radius:8px;background:#2B1E3B;color:#fff;border:none;font-size:12px">🚀 Submit For Me</button>':'')+'<button onclick="rateOpp('+i+')" style="padding:6px 10px;border-radius:8px;background:#E9C46A;border:none;font-size:12px;font-weight:700">⭐ Rate</button><a href="'+(o.link||'#')+'" target="_blank" style="font-size:12px;font-weight:700;color:#2B1E3B">Open Link ↗</a><button onclick="deleteOpp('+i+')" style="font-size:12px;color:red;border:none;background:none">Delete</button></div></div>';
+  }).join('');
+}
+function deleteOpp(i){ if(!confirm('Delete?')) return; opps.splice(i,1); saveAll(); renderAll(); }
+function approveOpp(i){ if(!confirm('Has client approved?')) return; opps[i].approved=true; saveAll(); renderAll(); }
+function rateOpp(i){ var r=prompt('Rate 1 to 5:', opps[i].rating||'5'); if(!r) return; r=Math.max(1,Math.min(5,parseInt(r)||5)); var n=prompt('Why?', opps[i].ratingNote||''); opps[i].rating=r; opps[i].ratingNote=n||''; saveAll(); renderAll(); }
+function submitOpp(i){
+  var o=opps[i]; if(!o.approved) return alert('Tap ✅ Approve first');
+  if(!confirm('Create Submit Pack for '+o.forWho+' - '+o.name+'?')) return;
+  o.submitted=true; o.submittedDate=new Date().toLocaleDateString(); o.status='Submitted'; saveAll(); renderAll();
+  var draft=document.getElementById('draftOutput') ? document.getElementById('draftOutput').value : '';
+  var email='Subject: Application Submission - '+o.forWho+' - '+o.name+'\n\nDear Team,\n\nI am writing on behalf of '+o.forWho+' to submit for '+o.name+' ('+o.type+').\nDeadline: '+(o.deadline||'')+'\nLink: '+(o.link||'')+'\n\nAll documents are ready. Please confirm receipt.\n\nThank you,\nApplyPilot on behalf of '+o.forWho;
+  document.getElementById('submitPackBox').classList.remove('hidden');
+  document.getElementById('submitPackFor').innerText=o.forWho+' • '+o.name+' • '+o.submittedDate;
+  document.getElementById('packEmail').value=email;
+  document.getElementById('packDraft').value=draft||'(No draft yet - go to AI Inside first)';
+  document.getElementById('packChecklist').innerHTML='☑️ Copy Email & Send<br>☑️ Copy Draft & Paste in Portal<br>☑️ Upload CV / Transcript<br>☑️ Click Submit in Portal';
+  var l=document.getElementById('packLink'); l.href=o.link||'#'; l.innerText=o.link?'🔗 Open Portal - '+o.name:'No link saved';
+  document.getElementById('submitPackBox').scrollIntoView({behavior:'smooth'});
+}
+function copyPackEmail(){ var b=document.getElementById('packEmail'); b.select(); document.execCommand('copy'); alert('Email copied!'); }
+function copyPackDraft(){ var b=document.getElementById('packDraft'); b.select(); document.execCommand('copy'); alert('Draft copied!'); }
+function generateDraftInside(){
+  var name=document.getElementById('draftClient').value, type=document.getElementById('draftType').value, target=document.getElementById('draftTarget').value||'this opportunity';
+  var c=clients.find(function(x){ return x.name===name; }); if(!c) return alert('Choose a client first');
+  var projects=(c.projects||[]).map(function(p){ return p.name; }).join(', ')||'Not listed yet';
+  var draft='';
+  if(type.includes('SOP')||type.includes('Personal')||type.includes('Motivation')){ draft='PERSONAL STATEMENT - '+c.name+'\nFor: '+target+'\n\nI am '+c.name+', applying for '+(c.course||'')+' in '+(c.country||'')+'. Background: '+(c.grade||'')+', Funding: '+(c.budget||'')+'.\n\nMy motivation comes from my experience in '+(c.profile||'my field')+'. I chose '+target+' because it matches my goal: '+(c.course||'')+'.\n\nMy projects: '+projects+'. Through these I learned discipline, research and leadership.\n\nAfter this programme, I will return with skills to contribute and mentor others.\n\nThank you for considering my application.'; }
+  else if(type.includes('PhD')){ draft='PHD PROPOSAL INTRO - '+c.name+'\nTopic: '+target+'\nCountry: '+c.country+'\nFunding: '+c.budget+'\n\nResearch Focus: '+c.course+'\n\nMy research explores '+c.course+' in '+c.country+'. Background: '+c.grade+', Experience: '+(c.profile||'relevant work')+'.\n\nProjects: '+projects+'.\n\nMethod: Literature review, data collection, analysis.\nExpected Contribution: New knowledge for policy and practice.'; }
+  else if(type.includes('Grant')){ draft='GRANT PROPOSAL - '+c.name+'\nFor: '+target+'\n\nProblem: '+(c.profile||'The problem we solve')+' in '+c.country+'.\nSolution: '+c.course+' - Projects: '+projects+'.\nBudget: '+c.budget+'. Track Record: '+c.grade+'.\n\nImpact: Reach more people, create jobs, build sustainable change.'; }
+  else { draft='INVESTOR PITCH EMAIL - '+c.name+'\nSubject: '+c.course+' - Seeking '+c.budget+' for '+target+'\n\nHello,\n\nI am '+c.name+', founder of '+c.course+' in '+c.country+'. Projects: '+projects+'. Background: '+c.grade+'. Need: '+c.budget+'.\n\nCan I have 15 mins to share how '+target+' can help us grow?\n\nThank you,\n'+c.name; }
+  document.getElementById('draftOutput').value=draft;
+  document.getElementById('draftRatingBox').classList.add('hidden');
+  document.getElementById('emailOutput').classList.add('hidden');
+}
+function copyDraft(){ var el=document.getElementById('draftOutput'); el.select(); document.execCommand('copy'); alert('Draft copied!'); }
+function rateDraft(){
+  var text=document.getElementById('draftOutput').value||''; if(text.length<50) return alert('Generate a draft first');
+  var score=3, good=[], improve=[]; var lower=text.toLowerCase();
+  if(text.length>800){ score++; good.push('Good length'); } else improve.push('Too short - add 1 more paragraph');
+  if(lower.includes('experience')||lower.includes('worked')||lower.includes('project')) good.push('Has experience'); else { score--; improve.push('Add work experience / project'); }
+  if(lower.includes('because')||lower.includes('why')) good.push('Explains why'); else improve.push('Add WHY you chose this');
+  if(lower.includes('future')||lower.includes('goal')||lower.includes('plan')) good.push('Has future goal'); else improve.push('Add future plan');
+  if(lower.includes('thank')) good.push('Polite ending'); else improve.push('Add strong ending + thank you');
+  score=Math.max(1,Math.min(5,score));
+  document.getElementById('draftRatingBox').classList.remove('hidden');
+  document.getElementById('draftStars').innerText='⭐'.repeat(score);
+  document.getElementById('draftScore').innerText=score+'/5 - '+(score>=4?'Strong 💪':score==3?'Good, Needs Work':'Weak - Needs More');
+  document.getElementById('draftGood').innerText='✅ Good: '+(good.join(', ')||'None yet');
+  document.getElementById('draftImprove').innerText='⚠️ Needs More: '+(improve.join(', ')||'Looks good!');
+}
+function generateSubmissionEmail(){
+  var clientName=document.getElementById('draftClient').selectedOptions[0]?.text||'Client';
+  var type=document.getElementById('draftType').value; var target=document.getElementById('draftTarget').value||'your program';
+  var email='Subject: Application Submission - '+clientName+' - '+target+'\n\nDear Team,\n\nI am submitting for '+clientName+' for '+target+'.\nDocument: '+type+'.\n\n'+clientName+' is a strong fit. Please let me know if you need any other document.\n\nThank you,\nApplyPilot on behalf of '+clientName;
+  var box=document.getElementById('emailOutput'); box.classList.remove('hidden'); box.value=email;
+}
+function copyEmail(){ var b=document.getElementById('emailOutput'); b.select(); document.execCommand('copy'); alert('Email copied!'); }
+function exportBackup(){
+  var data={clients:clients, opps:opps, exported:new Date().toISOString()};
+  var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='applypilot-backup.json'; a.click();
+  document.getElementById('backupCode').value=JSON.stringify(data);
+  alert('Backup downloaded!');
+}
+function copyBackupCode(){ var el=document.getElementById('backupCode'); el.select(); document.execCommand('copy'); alert('Backup code copied!'); }
+function importBackup(e){
+  var file=e.target.files[0]; if(!file) return;
+  var reader=new FileReader(); reader.onload=function(){ try{ var d=JSON.parse(reader.result); clients=d.clients||[]; opps=d.opps||[]; saveAll(); renderAll(); alert('Backup restored!'); }catch(err){ alert('Not a valid backup'); } }; reader.readAsText(file);
+}
 document.addEventListener('DOMContentLoaded', function(){
-  var btn = document.querySelector('#lockScreen button');
-  if(btn){ btn.addEventListener('click', unlockApp); }
-  var inp = document.getElementById('pinInput');
-  if(inp){ inp.addEventListener('keydown', function(e){ if(e.key==='Enter') unlockApp(); }); }
+  var inp=document.getElementById('pinInput');
+  if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter') unlockApp(); });
+  // Show saved data count even before unlock if needed
 });
-  </script>
+</script>
 </body>
 </html>
