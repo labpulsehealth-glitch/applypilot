@@ -159,5 +159,34 @@ function toggleClientType(){
   else if(val.includes('Study')) document.getElementById('studyFields').style.display = 'block';
 }
 </script>
+  <script>
+// INLINE UNLOCK - works even if app.js fails to load / no network
+function unlockApp(){
+  try{
+    var input = document.getElementById('pinInput');
+    var pin = input ? input.value.trim() : '';
+    var savedPin = '1234';
+    try{ savedPin = localStorage.getItem('applypilot_pin') || '1234'; }catch(e){}
+    if(pin === savedPin){
+      document.getElementById('lockScreen').style.display = 'none';
+      document.getElementById('mainApp').classList.remove('hidden');
+      document.getElementById('mainApp').style.display = 'block';
+      // Try to render if app.js loaded
+      if(typeof renderAll === 'function'){ renderAll(); }
+    } else {
+      alert('Wrong PIN. Try 1234');
+    }
+  }catch(err){
+    alert('Unlock error: ' + err.message);
+  }
+}
+// Make button work even if onclick fails
+document.addEventListener('DOMContentLoaded', function(){
+  var btn = document.querySelector('#lockScreen button');
+  if(btn){ btn.addEventListener('click', unlockApp); }
+  var inp = document.getElementById('pinInput');
+  if(inp){ inp.addEventListener('keydown', function(e){ if(e.key==='Enter') unlockApp(); }); }
+});
+  </script>
 </body>
 </html>
