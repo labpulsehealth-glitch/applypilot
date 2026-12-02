@@ -82,6 +82,7 @@
       <button onclick="addOpp()" class="w-full py-3 rounded-xl font-bold text-white" style="background:#2B1E3B">+ Save Opportunity</button>
     </div>
     <div id="oppList" class="mt-4 space-y-3"></div>
+  </div>
     <div id="submitPackBox" class="card bg-white p-5 shadow-sm mt-4 hidden">
   <h2 class="text-xl mb-1">🚀 Submit Pack - Ready In 1 Tap</h2>
   <p id="submitPackFor" class="text-sm text-gray-600 mb-3"></p>
@@ -96,6 +97,13 @@
     <p id="packChecklist" class="bg-[#FFF6EC] p-3 rounded-xl"></p>
     <a id="packLink" href="#" target="_blank" class="block text-center w-full py-3 rounded-xl font-bold text-white" style="background:#2B1E3B">🔗 Open Portal / Link</a>
   </div>
+      <div id="submitPackBox" class="card bg-white p-5 shadow-sm mt-4 hidden">
+  <h2 class="text-xl mb-2">📦 Submit Pack - Everything In One Place</h2>
+  <p id="submitPackFor" class="text-sm text-gray-600 mb-2"></p>
+  <textarea id="submitPackOutput" class="w-full p-3 rounded-xl border h-64 text-sm"></textarea>
+  <button onclick="copySubmitPack()" class="w-full py-3 rounded-xl font-bold text-white mt-2" style="background:#2B1E3B">📋 Copy Whole Pack - Paste Where Needed</button>
+  <a id="openPortalBtn" href="#" target="_blank" class="block text-center w-full py-3 rounded-xl font-bold mt-2" style="background:#E76F51;color:white">🌍 Open Portal Link →</a>
+      </div>
   </div> <!-- END tab-opps -->
 
   <!-- TAB 3: DRAFTER -->
