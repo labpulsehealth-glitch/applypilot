@@ -117,15 +117,31 @@ function approveOpp(i){
 
 function submitOpp(i){
   let opps = JSON.parse(localStorage.getItem('applypilot_opps') || '[]');
-  if(!opps[i].approved) return alert('Need client approval first!');
-  if(confirm('Submit '+opps[i].name+' for '+opps[i].for+' now?')){
-    opps[i].submitted = true;
-    opps[i].submittedDate = new Date().toLocaleDateString();
-    opps[i].status = 'Submitted';
-    localStorage.setItem('applypilot_opps', JSON.stringify(opps));
-    renderOpps();
-    alert('✅ Marked as Submitted on '+opps[i].submittedDate+'\n\nNext: Copy the draft from AI Inside and paste into the portal / email, then keep this as your proof.');
-  }
+  let o = opps[i];
+  if(!o) return;
+  if(!o.approved) return alert('Need client approval first! Tap ✅ Approve first.');
+  if(!confirm('Submit '+o.name+' for '+o.for+' now? This will mark it Submitted and generate your email.')) return;
+
+  o.submitted = true;
+  o.submittedDate = new Date().toLocaleDateString();
+  o.status = 'Submitted';
+  localStorage.setItem('applypilot_opps', JSON.stringify(opps));
+  renderOpps();
+
+  // AUTOMATIC EMAIL - no extra click
+  let email = `Subject: Application Submission - ${o.for} - ${o.name}\n\nDear Admissions / Grants Team,\n\nI hope you are well.\n\nI am writing on behalf of my client, ${o.for}, to submit the application for ${o.name} (${o.type}).\n\nDeadline: ${o.deadline || 'As stated on portal'}\nLink: ${o.link || ''}\n\nMy client is a strong fit for this opportunity and all required documents are ready for your review.\n\nPlease let me know if you need any other document.\n\nThank you for your consideration.\n\nKind regards,\nFounder, ApplyPilot\nOn behalf of ${o.for}`;
+
+  document.getElementById('submitEmailBox').classList.remove('hidden');
+  document.getElementById('submitEmailFor').innerText = 'For: ' + o.for + ' • ' + o.name + ' • Submitted: ' + o.submittedDate;
+  document.getElementById('submitEmailOutput').value = email;
+  window.scrollTo(0, document.getElementById('submitEmailBox').offsetTop);
+  alert('✅ Submitted! Your ready-to-send email is below - just copy and send.');
+}
+
+function copySubmitEmail(){
+  let box = document.getElementById('submitEmailOutput');
+  box.select(); document.execCommand('copy');
+  alert('Email copied! Paste in Gmail / portal and send.');
 }
 
 function rateOpp(i){
