@@ -82,12 +82,20 @@
       <button onclick="addOpp()" class="w-full py-3 rounded-xl font-bold text-white" style="background:#2B1E3B">+ Save Opportunity</button>
     </div>
     <div id="oppList" class="mt-4 space-y-3"></div>
-    <div id="submitEmailBox" class="card bg-white p-5 shadow-sm mt-4 hidden">
-  <h2 class="text-xl mb-2">📧 Ready To Send - Submission Email</h2>
-  <p id="submitEmailFor" class="text-sm text-gray-600 mb-2"></p>
-  <textarea id="submitEmailOutput" class="w-full p-3 rounded-xl border h-48 text-sm"></textarea>
-  <button onclick="copySubmitEmail()" class="w-full py-2 rounded-xl font-bold mt-2" style="background:#E9C46A">Copy Email - Send In Gmail / Portal</button>
-    </div>
+    <div id="submitPackBox" class="card bg-white p-5 shadow-sm mt-4 hidden">
+  <h2 class="text-xl mb-1">🚀 Submit Pack - Ready In 1 Tap</h2>
+  <p id="submitPackFor" class="text-sm text-gray-600 mb-3"></p>
+  <div class="space-y-2 text-sm">
+    <p><b>1. Email:</b></p>
+    <textarea id="packEmail" class="w-full p-3 border rounded-xl h-36 text-sm"></textarea>
+    <button onclick="copyPackEmail()" class="w-full py-2 rounded-xl font-bold" style="background:#E9C46A">Copy Email</button>
+    <p><b>2. Draft / SOP To Paste:</b></p>
+    <textarea id="packDraft" class="w-full p-3 border rounded-xl h-36 text-sm" placeholder="Your last generated draft will appear here"></textarea>
+    <button onclick="copyPackDraft()" class="w-full py-2 rounded-xl font-bold bg-black text-white">Copy Draft</button>
+    <p><b>3. Checklist:</b></p>
+    <p id="packChecklist" class="bg-[#FFF6EC] p-3 rounded-xl"></p>
+    <a id="packLink" href="#" target="_blank" class="block text-center w-full py-3 rounded-xl font-bold text-white" style="background:#2B1E3B">🔗 Open Portal / Link</a>
+  </div>
   </div> <!-- END tab-opps -->
 
   <!-- TAB 3: DRAFTER -->
