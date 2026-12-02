@@ -117,26 +117,37 @@ function approveOpp(i){
 
 function submitOpp(i){
   let opps = JSON.parse(localStorage.getItem('applypilot_opps') || '[]');
-  let o = opps[i]; if(!o) return;
-  if(!o.approved) return alert('Tap ✅ Approve first!');
-  o.submitted = true; o.submittedDate = new Date().toLocaleDateString(); o.status = 'Submitted';
+  let o = opps[i];
+  if(!o) return;
+  if(!o.approved) return alert('Tap ✅ Approve first.');
+  if(!confirm('Create Submit Pack for '+o.for+' - '+o.name+'?')) return;
+
+  o.submitted = true;
+  o.submittedDate = new Date().toLocaleDateString();
+  o.status = 'Submitted';
   localStorage.setItem('applypilot_opps', JSON.stringify(opps));
   renderOpps();
 
-  let draftText = document.getElementById('draftOutput')?.value || 'Use the draft from ✨ AI Inside tab - Generate it before submitting';
-  let email = `Subject: Application Submission - ${o.for} - ${o.name}\n\nDear Team,\n\nI am submitting on behalf of ${o.for} for ${o.name} (${o.type}).\nDeadline: ${o.deadline || ''}\n\nAll documents are ready. Please let me know if you need anything else.\n\nThank you,\nApplyPilot on behalf of ${o.for}`;
+  // Get draft if you made one in AI Inside
+  let draft = document.getElementById('draftOutput') ? document.getElementById('draftOutput').value : '';
+
+  let pack = `=== SUBMIT PACK FOR ${o.for} - ${o.name} ===\nType: ${o.type} | Deadline: ${o.deadline || 'N/A'} | Link: ${o.link || ''}\n\n--- 1. EMAIL TO SEND ---\nSubject: Application Submission - ${o.for} - ${o.name}\n\nDear Team,\n\nI am writing on behalf of my client, ${o.for}, to submit for ${o.name}.\nAll documents are ready. Please confirm receipt.\n\nThank you,\nFounder, ApplyPilot\nOn behalf of ${o.for}\n\n--- 2. CHECKLIST (TICK AS YOU GO) ---\n[ ] Open portal link\n[ ] Paste SOP / Motivation Letter\n[ ] Attach CV / Transcript\n[ ] Paste email above\n[ ] Click Submit\n\n--- 3. SOP / DRAFT ---\n${draft ? draft : '(No draft yet - go to AI Inside and generate it first)'}`;
 
   document.getElementById('submitPackBox').classList.remove('hidden');
-  document.getElementById('submitPackFor').innerText = o.for + ' • ' + o.name;
-  document.getElementById('packEmail').value = email;
-  document.getElementById('packDraft').value = draftText;
-  document.getElementById('packChecklist').innerHTML = '☑️ Copy Email & Send<br>☑️ Copy Draft & Paste in Portal<br>☑️ Upload CV / Transcript<br>☑️ Click Submit in Portal';
-  let link = document.getElementById('packLink');
-  link.href = o.link || '#'; link.innerText = o.link ? '🔗 Open Portal - ' + o.name : 'No link saved for this opportunity';
-  window.scrollTo(0, document.getElementById('submitPackBox').offsetTop);
+  document.getElementById('submitPackFor').innerText = o.for + ' • ' + o.name + ' • ' + o.submittedDate;
+  document.getElementById('submitPackOutput').value = pack;
+  let btn = document.getElementById('openPortalBtn');
+  btn.href = o.link || '#';
+  btn.innerText = o.link ? '🌍 Open Portal Link →' : 'No Link Saved - Add Link In Opportunity';
+  document.getElementById('submitPackBox').scrollIntoView({behavior:'smooth'});
+  alert('✅ Submit Pack Ready! Copy it, open portal, paste, submit. Done.');
 }
-function copyPackEmail(){ let b=document.getElementById('packEmail'); b.select(); document.execCommand('copy'); alert('Email copied!'); }
-function copyPackDraft(){ let b=document.getElementById('packDraft'); b.select(); document.execCommand('copy'); alert('Draft copied!'); }
+
+function copySubmitPack(){
+  let box = document.getElementById('submitPackOutput');
+  box.select(); document.execCommand('copy');
+  alert('Pack copied! Now open portal and paste.');
+}
   // AUTOMATIC EMAIL - no extra click
   let email = `Subject: Application Submission - ${o.for} - ${o.name}\n\nDear Admissions / Grants Team,\n\nI hope you are well.\n\nI am writing on behalf of my client, ${o.for}, to submit the application for ${o.name} (${o.type}).\n\nDeadline: ${o.deadline || 'As stated on portal'}\nLink: ${o.link || ''}\n\nMy client is a strong fit for this opportunity and all required documents are ready for your review.\n\nPlease let me know if you need any other document.\n\nThank you for your consideration.\n\nKind regards,\nFounder, ApplyPilot\nOn behalf of ${o.for}`;
 
