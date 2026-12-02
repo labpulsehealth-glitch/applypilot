@@ -117,17 +117,26 @@ function approveOpp(i){
 
 function submitOpp(i){
   let opps = JSON.parse(localStorage.getItem('applypilot_opps') || '[]');
-  let o = opps[i];
-  if(!o) return;
-  if(!o.approved) return alert('Need client approval first! Tap ✅ Approve first.');
-  if(!confirm('Submit '+o.name+' for '+o.for+' now? This will mark it Submitted and generate your email.')) return;
-
-  o.submitted = true;
-  o.submittedDate = new Date().toLocaleDateString();
-  o.status = 'Submitted';
+  let o = opps[i]; if(!o) return;
+  if(!o.approved) return alert('Tap ✅ Approve first!');
+  o.submitted = true; o.submittedDate = new Date().toLocaleDateString(); o.status = 'Submitted';
   localStorage.setItem('applypilot_opps', JSON.stringify(opps));
   renderOpps();
 
+  let draftText = document.getElementById('draftOutput')?.value || 'Use the draft from ✨ AI Inside tab - Generate it before submitting';
+  let email = `Subject: Application Submission - ${o.for} - ${o.name}\n\nDear Team,\n\nI am submitting on behalf of ${o.for} for ${o.name} (${o.type}).\nDeadline: ${o.deadline || ''}\n\nAll documents are ready. Please let me know if you need anything else.\n\nThank you,\nApplyPilot on behalf of ${o.for}`;
+
+  document.getElementById('submitPackBox').classList.remove('hidden');
+  document.getElementById('submitPackFor').innerText = o.for + ' • ' + o.name;
+  document.getElementById('packEmail').value = email;
+  document.getElementById('packDraft').value = draftText;
+  document.getElementById('packChecklist').innerHTML = '☑️ Copy Email & Send<br>☑️ Copy Draft & Paste in Portal<br>☑️ Upload CV / Transcript<br>☑️ Click Submit in Portal';
+  let link = document.getElementById('packLink');
+  link.href = o.link || '#'; link.innerText = o.link ? '🔗 Open Portal - ' + o.name : 'No link saved for this opportunity';
+  window.scrollTo(0, document.getElementById('submitPackBox').offsetTop);
+}
+function copyPackEmail(){ let b=document.getElementById('packEmail'); b.select(); document.execCommand('copy'); alert('Email copied!'); }
+function copyPackDraft(){ let b=document.getElementById('packDraft'); b.select(); document.execCommand('copy'); alert('Draft copied!'); }
   // AUTOMATIC EMAIL - no extra click
   let email = `Subject: Application Submission - ${o.for} - ${o.name}\n\nDear Admissions / Grants Team,\n\nI hope you are well.\n\nI am writing on behalf of my client, ${o.for}, to submit the application for ${o.name} (${o.type}).\n\nDeadline: ${o.deadline || 'As stated on portal'}\nLink: ${o.link || ''}\n\nMy client is a strong fit for this opportunity and all required documents are ready for your review.\n\nPlease let me know if you need any other document.\n\nThank you for your consideration.\n\nKind regards,\nFounder, ApplyPilot\nOn behalf of ${o.for}`;
 
