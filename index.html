@@ -95,6 +95,15 @@
       <button onclick="generateDraftInside()" class="w-full py-3 rounded-xl font-bold" style="background:#E9C46A;color:#2B1E3B">✨ Generate Draft Inside App</button>
       <textarea id="draftOutput" class="w-full p-3 rounded-xl text-black mt-3 h-72" placeholder="Your draft will appear here..."></textarea>
       <button onclick="copyDraft()" class="w-full py-2 rounded-xl font-bold bg-white text-black mt-2">Copy Draft</button>
+      <div id="draftRatingBox" class="bg-white text-black rounded-xl p-3 mt-3 hidden">
+  <p class="font-bold">⭐ Draft Strength: <span id="draftStars"></span> <span id="draftScore"></span></p>
+  <p id="draftGood" class="text-sm text-green-700 mt-1"></p>
+  <p id="draftImprove" class="text-sm text-orange-700 mt-1"></p>
+</div>
+<button onclick="rateDraft()" class="w-full py-2 rounded-xl font-bold bg-white text-black mt-2">⭐ Rate My Draft - How Strong Is It?</button>
+<button onclick="generateSubmissionEmail()" class="w-full py-2 rounded-xl font-bold mt-2" style="background:#E76F51;color:white">📧 Generate Short Submission Email</button>
+<textarea id="emailOutput" class="w-full p-3 rounded-xl text-black mt-3 h-32 hidden" placeholder="Your submission email will appear here..."></textarea>
+<button onclick="copyEmail()" class="w-full py-2 rounded-xl font-bold bg-white text-black mt-2">Copy Email</button>
     </div>
   </div> <!-- END tab-drafter -->
 
